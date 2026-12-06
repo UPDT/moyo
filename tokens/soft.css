@@ -53,6 +53,7 @@
   --dur-icon-in:   320ms;
   --dur-press-out: 380ms;
   --dur-focus:     260ms;
+  --dur-focus-out: 360ms;  /* уход фокуса плавнее прихода: 480 — долго, 260 — резко */
   --dur-item-out:  240ms;
   --dur-exit:      220ms;
   --dur-enter:     320ms;
@@ -153,7 +154,7 @@ textarea.input { border-radius: var(--r-lg) }
 .alert { padding: var(--sp-4) var(--sp-5); border-radius: var(--r-lg) }
 
 /* Таблица: строки выше, плитка наведения круглее */
-.table-wrap { border-radius: var(--r-xl); padding: var(--sp-2) var(--sp-3) }
+.table-wrap { border-radius: var(--r-xl); padding: var(--sp-3) }   /* поле одинаковое со всех сторон: подсветка строки отстоит от низа так же, как от боков */
 .table th { height: 44px; padding: 0 var(--sp-4) }
 .table td { height: 52px; padding: 0 var(--sp-4) }
 .table tbody tr :is(td, th):first-child { border-radius: var(--r-md) 0 0 var(--r-md) }
@@ -218,7 +219,7 @@ textarea.input { border-radius: var(--r-lg) }
 .side-ws, .side-foot { padding: 0 8px; border-radius: var(--r-md) }
 /* свёрнутое меню: все значки на одной оси 30px от края — поле 8 + отступ пункта 14 + половина значка 8;
    логотип и аватар 28px: 8 + 8 + 14 = 30. Ширина полосы — две таких оси */
-.side.collapsed { --side-w: 60px }
+.side { --side-min: 60px }
 .ws-logo { width: 28px; height: 28px; border-radius: var(--r-sm) }
 .side-search { height: 40px; padding: 0 14px; border-radius: var(--r-full) }
 .side-nav, .side-sub > div { gap: 4px }
@@ -281,7 +282,7 @@ code.inline { padding: 2px 7px }
 /* Шапка и мобильное меню */
 .site-header { height: 72px }
 .logo i { width: 24px; height: 24px; border-radius: var(--r-sm) }
-.nav-trigger { height: 40px; padding: 0 var(--sp-4) }
+.nav-trigger, .nav-link { height: 40px }   /* поля у пункта с подменю и у ссылок одни (--sp-3 из nav.css): раньше у пункта было 20px против 14, и расстояния между пунктами выходили неровными (пользователь, 2026-11-10) */
 .mega-ic { width: 40px; height: 40px; border-radius: var(--r-md) }
 .story-thumb { border-radius: var(--r-md) }
 .acct-btn, .nav-av { width: 36px; height: 36px }

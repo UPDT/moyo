@@ -96,6 +96,16 @@
   background: var(--bg-raised); box-shadow: inset -1px 0 0 var(--border-subtle); overflow: hidden;
   transition: width var(--dur-state) var(--ease-in-out) }
 .side.collapsed { --side-w: 56px }
+/* узкий контейнер: раскрытое меню занимает в раскладке те же 56px и ложится поверх содержимого */
+/* --side-min — ширина полосы (в мягком стиле своя), чтобы содержимое за меню не сдвигалось ни на пиксель */
+.side { --side-min: 56px; transition: width var(--dur-state) var(--ease-in-out), margin-right var(--dur-state) var(--ease-in-out), box-shadow var(--dur-state) var(--ease-out) }
+.side.collapsed { --side-w: var(--side-min) }
+.side.over { margin-right: calc(var(--side-min) - var(--side-w)); z-index: 30; box-shadow: inset -1px 0 0 var(--border-subtle), var(--shadow-lg) }
+/* поверх содержимого меню выезжает, а не перекладывает раскладку: быстрый старт, мягкая остановка */
+.side.narrow { transition-timing-function: var(--ease-out) }
+/* подписи и кнопка «свернуть» проявляются, когда под них уже есть место; при сворачивании гаснут сразу и быстро */
+.side:not(.collapsed) :is(.side-tx, .side-count, .side-toggle, .side-foot .icon-btn, .side-search .kbd, .side-label .lucide) { transition-delay: calc(var(--dur-state) * .3) }
+.side.collapsed :is(.side-tx, .side-count, .side-toggle, .side-foot .icon-btn, .side-search .kbd, .side-label .lucide) { transition-duration: var(--dur-exit) }
 .side-tx { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: opacity var(--dur-enter) var(--ease-out) }
 .side.collapsed .side-tx, .side.collapsed .side-count, .side.collapsed .side-search .kbd, .side.collapsed .side-label .lucide { opacity: 0; pointer-events: none }
 .side-head { display: flex; align-items: center; gap: var(--sp-1); height: 40px }
@@ -105,7 +115,8 @@
 .side-ws .lucide { margin-left: auto; color: var(--text-faint); flex: none }
 .ws-logo { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: var(--r-xs); background: var(--accent); color: var(--accent-fg); font-size: var(--fs-xs); font-weight: var(--w-semibold) }
 .side-toggle { flex: none; transition: color var(--hd) var(--ease-hover), opacity var(--dur-enter) var(--ease-out) }
-.side.collapsed .side-toggle { position: absolute; opacity: 0; pointer-events: none }
+.side-head { position: relative }
+.side.collapsed .side-toggle { position: absolute; right: 0; opacity: 0; pointer-events: none }   /* у правого края: при сворачивании уезжает вместе с ним, а не прыгает на логотип */
 .side-search { display: flex; align-items: center; gap: var(--sp-2); height: 32px; padding: 0 12px; margin-bottom: var(--sp-2); border: 0; border-radius: var(--r-sm);
   background: var(--fill); box-shadow: inset 0 0 0 1px var(--border-subtle); color: var(--text-muted); font: inherit; font-size: var(--fs-sm); text-align: left; cursor: pointer;
   transition: color var(--hd) var(--ease-hover), box-shadow var(--hd) var(--ease-hover), outline-color var(--dur-focus) var(--ease-out) }
@@ -137,6 +148,23 @@
 .side-dot { flex: none; width: 8px; height: 8px; margin: 0 4px; border-radius: 3px }
 .side-foot { display: flex; align-items: center; gap: var(--sp-2); height: 40px; padding: 0 8px; margin-top: var(--sp-1); border-radius: var(--r-sm); color: var(--text-secondary); font-size: var(--fs-sm) }
 .side-foot .avatar { flex: none }
+.side-foot .side-tx { flex: 1 }
+/* кнопка в низу меню (выход) в полосе иконок не помещается: гаснет вместе с подписями */
+.side-foot .icon-btn { transition: color var(--hd) var(--ease-hover), opacity var(--dur-enter) var(--ease-out) }
+.side.collapsed .side-foot .icon-btn { opacity: 0; pointer-events: none }
+
+/* ===== Каркас экрана приложения: боковое меню + рабочая область (references/app.md) =====
+   z-index у липкого меню обязателен: без него строки таблиц под ним становятся отдельными слоями
+   (замер: 21 слой вместо 4, кадр прокрутки до 55 мс при CPU ×4). */
+.app-shell { display: flex; min-height: 100dvh }
+.app-shell > .side { position: sticky; top: 0; z-index: 1; height: 100dvh; box-shadow: inset -1px 0 0 var(--border-subtle) }
+.app-main { flex: 1; min-width: 0; padding: var(--sp-8) var(--sp-6) var(--sp-6) }
+.app-inner { max-width: 1200px; margin: 0 auto }
+.app-head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); flex-wrap: wrap }
+.app-title { display: flex; align-items: center; gap: var(--sp-3); min-width: 0 }
+.app-title h1 { margin: 0; font-size: var(--fs-2xl); line-height: var(--lh-2xl); letter-spacing: var(--ls-2xl); font-weight: var(--w-medium) }
+.app-sub { margin: var(--sp-1) 0 0; color: var(--text-muted); font-size: var(--fs-sm); line-height: var(--lh-sm) }
+@media (max-width: 640px) { .app-main { padding: var(--sp-4) var(--sp-4) var(--sp-6) } }
 @media (pointer: coarse) { .side-item { height: 40px } }
 
 /* ============ Оглавление страницы ============ */
@@ -211,7 +239,9 @@
 .sheet-head h2 { flex: 1; margin: 0; font-size: var(--fs-lg); line-height: var(--lh-lg); letter-spacing: var(--ls-lg); font-weight: var(--w-semibold) }
 .sheet-body { flex: 1; min-height: 0; overflow-y: auto; padding: 0 var(--sp-6); display: grid; gap: var(--sp-4); align-content: start; overscroll-behavior: contain }
 .sheet-body > p { margin: 0; color: var(--text-muted) }
-.sheet-foot { flex: none; display: flex; justify-content: flex-end; gap: var(--sp-2); padding: var(--sp-5) var(--sp-6) calc(var(--sp-5) + env(safe-area-inset-bottom)) }
+.sheet-body { padding-bottom: var(--sp-6) }   /* последний блок не упирается ни в подвал, ни в нижний край */
+.sheet-body:not(:has(~ .sheet-foot)) { padding-bottom: calc(var(--sp-6) + env(safe-area-inset-bottom)) }
+.sheet-foot { flex: none; display: flex; justify-content: flex-end; gap: var(--sp-2); padding: var(--sp-5) var(--sp-6) calc(var(--sp-5) + env(safe-area-inset-bottom)); box-shadow: inset 0 1px 0 var(--border) }   /* линия над подвалом: прокручиваемое содержимое не уходит под кнопки незаметно */
 @media (max-width: 520px) { .sheet-side { border-radius: 0 } }
 
 /* ============ Стопка уведомлений ============ */
@@ -294,6 +324,7 @@
 .dialog-head h2:last-child { margin-bottom: 0 }
 .dialog-head .icon-btn { margin: 0 calc(var(--sp-2) * -1) 0 0 }   /* знак крестика — по краю текста, а не кнопка */
 .dialog-main { display: grid; gap: var(--sp-4); align-content: start; padding: var(--sp-5) var(--sp-6) 0 }
+.dialog-main:not(:has(~ .dialog-foot)) { padding-bottom: var(--sp-6) }   /* окно без кнопок внизу: содержимое не прилипает к нижнему краю */
 .dialog-foot .grow { margin-right: auto }
 
 /* Длинное содержимое: шапка и кнопки стоят, прокручивается середина. Линии под шапкой и над кнопками

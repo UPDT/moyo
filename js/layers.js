@@ -65,6 +65,7 @@
 
   /* ===== Страницы: data-total, data-page, (data-per, data-count — подпись «1–20 из 248») ===== */
   function pager(n) {
+    if (!(+n.dataset.total >= 1)) return;   // пустой nav.pager ждёт данных: без data-total не строим (раньше падала вся инициализация слоёв)
     if (!once(n, 'ly')) return;
     const total = +n.dataset.total, per = +n.dataset.per || 0, count = +n.dataset.count || 0, slots = Math.min(7, total);
     let page = Math.min(total, Math.max(1, +n.dataset.page || 1));
@@ -100,7 +101,9 @@
     prev.addEventListener('click', () => go(page - 1)); next.addEventListener('click', () => go(page + 1));
     n.setPage = go;
     render(false); document.fonts?.ready.then(() => render(false));
-    new ResizeObserver(() => render(false)).observe(n);
+    const ro = new ResizeObserver(() => render(false)); ro.observe(n);
+    // число страниц и записей меняются (живые данные): el.update({ total, count, page }) перестраивает без анимации
+    n.update = (o) => { ro.disconnect(); Object.assign(n.dataset, o); delete n.dataset.ly; pager(n) };
   }
 
   /* ===== Шаги: el.setStep(i) — 0…n (n = все пройдены) ===== */
@@ -119,9 +122,11 @@
   /* ===== Боковое меню: сворачивание в полосу иконок, группы, выбор пункта ===== */
   function side(s) {
     if (!once(s, 'ly')) return;
-    let user = false;
+    let user = false, narrow = false;
     const set = (c) => {
       s.classList.toggle('collapsed', c);
+      s.classList.toggle('over', narrow && !c);
+      s.classList.toggle('narrow', narrow);   // в узком контейнере раскрытое меню ложится поверх, а не сжимает содержимое
       s.querySelectorAll('[data-side-toggle]').forEach((b) => b.setAttribute('aria-expanded', !c));
       s.querySelectorAll('.side-item, .side-search').forEach((it) => { const t = it.querySelector('.side-tx')?.textContent; if (c && t) it.setAttribute('aria-label', t); else it.removeAttribute('aria-label') });
     };
@@ -134,7 +139,16 @@
       s.querySelectorAll('.side-item[aria-current]').forEach((x) => x.removeAttribute('aria-current')); it.setAttribute('aria-current', 'page');
     }));
     // узкий контейнер — свёрнуто, пока человек сам не развернул
-    if (s.parentElement) new ResizeObserver(([e]) => { if (!user) set(e.contentRect.width < 560) }).observe(s.parentElement);
+    // сразу, до наблюдателя: иначе на телефоне меню сначала рисуется раскрытым и сворачивается анимацией
+    if (s.parentElement) {
+      narrow = s.parentElement.clientWidth < 560; set(narrow);
+      new ResizeObserver(([e]) => { const n = e.contentRect.width < 560; if (n !== narrow) { narrow = n; user = false } if (!user) set(narrow); else set(s.classList.contains('collapsed')) }).observe(s.parentElement);
+    }
+    // поверх содержимого: закрывается нажатием мимо, выбором пункта и Esc
+    const shut = () => { if (s.classList.contains('over')) set(true) };
+    addEventListener('pointerdown', (e) => { if (!s.contains(e.target)) shut() });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') shut() });
+    s.querySelectorAll('.side-item').forEach((it) => it.addEventListener('click', shut));
   }
 
   /* ===== Оглавление: подсвечивает раздел, который сейчас читают; клик — плавная прокрутка ===== */
@@ -483,9 +497,18 @@
     addEventListener('resize', () => { live.forEach((t) => t.measure()); layout() });
     return host;
   };
+  // Открыто модальное окно — колода переезжает в него: иначе окно в верхнем слое закрывает её затемнением,
+  // а всё вне окна неактивно (крестик и смахивание не работают). Окно закрылось — колода обратно в body
+  const placeHost = () => {
+    const d = [...document.querySelectorAll('dialog[open]')].filter((x) => x.matches(':modal')).pop(), to = d || document.body;
+    if (host.parentElement === to) return;
+    to.append(host);
+    // обратно — сразу, как окно начало закрываться (снят open), а не после анимации: иначе колода уезжает вместе со шторкой
+    if (d) { const mo = new MutationObserver(() => { if (d.open) return; mo.disconnect(); if (host.parentElement === d) { document.body.append(host); placeHost() } }); mo.observe(d, { attributes: true, attributeFilter: ['open'] }) }
+  };
   window.toast = (o) => {
     if (typeof o === 'string') o = { title: o };
-    ensureHost();
+    ensureHost(); placeHost();
     const el = document.createElement('div'); el.className = 'tst enter'; el.setAttribute('role', 'status');
     el.innerHTML = `<span class="tst-ic">${['success', 'error', 'info', 'default'].map((k) => svg(k, 'off i-' + k)).join('')}<span class="spinner off i-loading"></span></span>`
       + `<div class="tst-body"><b></b><span></span><div class="tst-foot"></div></div><div class="tst-act"><button type="button" class="toast-x" aria-label="Закрыть">${svg('x')}</button></div>`;

@@ -27,7 +27,7 @@
 :root[data-palette="mono"][data-theme="light"] {
   --bg: #ffffff; --bg-raised: #f8f8f8; --surface: #ffffff; --surface-hover: #f3f3f3; --surface-active: #ededed; --surface-strong: #e8e8e8;
   --text: #2a2a2a; --text-secondary: #414141; --text-muted: #6f6f6f; --text-faint: #858585;
-  --invert: #2a2a2a; --invert-hover: #090909; --invert-fg: #ffffff;
+  --invert: #2a2a2a; --invert-hover: #3b3b3b; --invert-fg: #ffffff;
   --accent: var(--invert); --accent-hover: var(--invert-hover); --accent-fg: var(--invert-fg);
   --accent-text: var(--text); --accent-tint: var(--surface-strong); --accent-border: var(--border-strong);
   --focus: #555555; --focus-field: #8a8a8a;

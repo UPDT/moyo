@@ -51,7 +51,8 @@ ul, ol { padding: 0; list-style: none }
 
 /* ---------- Движение: вход первого экрана и появление блоков при прокрутке (один раз) ---------- */
 @keyframes rise { from { opacity: 0; transform: translateY(12px) } }
-.js [class*="in-"] { animation: rise var(--dur-reveal) var(--ease-reveal) both }
+/* backwards, а не both: с both анимация остаётся на элементе после конца, и стекло (backdrop-filter) внутри не размывает фон */
+.js [class*="in-"] { animation: rise var(--dur-reveal) var(--ease-reveal) backwards }
 .js .in-2 { animation-delay: 80ms } .js .in-3 { animation-delay: 140ms } .js .in-4 { animation-delay: 200ms } .js .in-5 { animation-delay: 320ms }
 .js .rv { opacity: 0; transform: translateY(16px); transition: opacity var(--dur-reveal) var(--ease-reveal), transform var(--dur-reveal) var(--ease-reveal) }
 .js .rv.in { opacity: 1; transform: none }

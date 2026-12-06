@@ -1,14 +1,28 @@
 <!doctype html>
-<html lang="ru" data-store="moyo" data-theme-default="system" data-accent-default="pine" data-palette-default="mono" data-auth="guest">
+<html lang="en" data-store="moyo" data-theme-default="light" data-accent-default="moyo" data-auth="guest">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Moyo, запись и разбор партий в го</title>
-<meta name="description" content="Moyo записывает партию в го с камеры телефона. KataGo разбирает её под ваш уровень, а из ошибок получаются задачи. Скоро в App Store для iPhone, iPad и Mac.">
-<link rel="icon" href="img/icon-64.png" type="image/png">
-<link rel="apple-touch-icon" href="img/icon-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&family=JetBrains+Mono:wght@400;500&family=Unbounded:wght@600&display=swap" rel="stylesheet">
+<meta name="apple-itunes-app" content="app-id=6842459028">
+<meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="canonical" href="https://updt.github.io/moyo/">
+<link rel="alternate" hreflang="en" href="https://updt.github.io/moyo/">
+<link rel="alternate" hreflang="ru" href="https://updt.github.io/moyo/ru/">
+<meta property="og:url" content="https://updt.github.io/moyo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Moyo: record Go games on a real board">
+<meta property="og:description" content="Set your iPhone beside the board. Moyo writes down every move and reviews the game with on-device AI.">
+<meta property="og:image" content="https://updt.github.io/moyo/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<title>Moyo: record Go games on a real board</title>
+<meta name="description" content="Set your iPhone beside the board and Moyo records every move, then reviews the game with on-device AI or sends it to your coach.">
+<link rel="preload" href="fonts/GeneralSans-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/GeneralSans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="tokens/colors.css"><link rel="stylesheet" href="tokens/accents.css"><link rel="stylesheet" href="tokens/palettes.css">
 <link rel="stylesheet" href="tokens/motion.css">
 <link rel="stylesheet" href="tokens/type.css">
@@ -19,234 +33,233 @@
 <link rel="stylesheet" href="tokens/layers.css">
 <link rel="stylesheet" href="tokens/data.css">
 <link rel="stylesheet" href="tokens/nav.css">
-<link rel="stylesheet" href="tokens/tiles.css">
 <link rel="stylesheet" href="tokens/soft.css">
 <link rel="stylesheet" href="moyo.css">
 <link rel="stylesheet" href="site.css">
-<link rel="stylesheet" href="landing.css">
+<link rel="stylesheet" href="apple.css">
+<link rel="preload" as="image" href="media/board.jpg">
 <script src="js/theme.js"></script>
 <script>document.documentElement.classList.add('js')</script>
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 <script src="js/scroll-lock.js" defer></script>
 <script src="js/layers.js" defer></script>
-<script src="js/inputs.js" defer></script>
 <script src="js/data.js" defer></script>
 <script src="js/nav.js" defer></script>
 <script src="js/scrollbar.js" defer></script>
 <script src="site.js" defer></script>
-<script src="landing.js" defer></script>
+<script src="apple.js" defer></script>
 </head>
 <body>
 
 <header class="site-header">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Moyo, в начало"><img src="img/icon-64.png" alt="" width="26" height="26">Moyo</a>
-    <nav class="navmenu" aria-label="Основная навигация">
-      <a class="nav-link" href="#features">Возможности</a>
-      <a class="nav-link" href="#pricing">Цена</a>
-      <a class="nav-link" href="#faq">Вопросы</a>
+    <a class="logo" href="#top" aria-label="Moyo, home"><img src="img/icon-96.png" alt="" width="28" height="28">Moyo</a>
+    <nav class="navmenu" aria-label="Main">
+      <a class="nav-link" href="#how">How it works</a>
+      <a class="nav-link" href="#pricing">Pricing</a>
+      <a class="nav-link" href="#faq">FAQ</a>
     </nav>
     <div class="nav-end">
       <div class="nav-guest">
-        <a class="btn btn-primary btn-sm" href="#start" data-tg><i data-lucide="send"></i>Узнать о выходе</a>
+        <a class="btn btn-accent btn-sm" href="https://apps.apple.com/app/id6842459028">Pre-order</a>
       </div>
     </div>
-    <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
   </div>
 </header>
-<div class="mnav" id="mnav" data-modal-layer role="dialog" aria-modal="true" aria-label="Меню навигации"><div class="mnav-in">
+<div class="mnav" id="mnav" data-modal-layer role="dialog" aria-modal="true" aria-label="Navigation"><div class="mnav-in">
   <nav class="mnav-list" id="mnav-list"></nav>
   <div class="mnav-actions">
-    <div class="m-guest">
-      <a class="btn btn-primary" href="#start" data-tg><i data-lucide="send"></i>Узнать о выходе</a>
-    </div>
-    <div class="mtheme"><span>Тема</span><div class="tseg" role="group" aria-label="Тема"><button class="tseg-b" role="radio" data-theme-v="light" aria-label="Светлая"><i data-lucide="sun"></i></button><button class="tseg-b" role="radio" data-theme-v="dark" aria-label="Тёмная"><i data-lucide="moon"></i></button><button class="tseg-b" role="radio" data-theme-v="system" aria-label="Как в системе"><i data-lucide="monitor"></i></button></div></div>
+    <div class="m-guest"><a class="btn btn-accent" href="https://apps.apple.com/app/id6842459028">Pre-order</a></div>
+    <div class="mtheme"><span>Theme</span><div class="tseg" role="group" aria-label="Theme"><button class="tseg-b" role="radio" data-theme-v="light" aria-label="Light"><i data-lucide="sun"></i></button><button class="tseg-b" role="radio" data-theme-v="dark" aria-label="Dark"><i data-lucide="moon"></i></button><button class="tseg-b" role="radio" data-theme-v="system" aria-label="System"><i data-lucide="monitor"></i></button></div></div>
   </div>
 </div></div>
 
 <main id="top">
-
-  <!-- ===== Первый экран и демо ===== -->
-  <section class="hero">
+  <section class="ahero">
     <div class="wrap">
-      <div class="hero-top">
-        <div class="hero-tx">
-          <h1 class="hero-title in-1"><span class="hero-brand">Moyo</span> записывает партию с доски и показывает ваши ошибки</h1>
-          <p class="hero-lead in-2">Поставьте телефон над доской и играйте. Moyo запишет каждый ход, а после партии покажет, где вы теряли очки, и сделает из этих позиций задачи. Скоро для iPhone, iPad и Mac.</p>
-          <div class="hero-cta in-3">
-            <a class="btn btn-accent btn-xl" href="#start" data-tg><i data-lucide="send"></i>Узнать о выходе первым</a>
-          </div>
-          <p class="hero-note in-3">Канал Moyo в Telegram, только новости о выходе</p>
+      <h1 class="ahero-title">Record every Go game you play on a real board</h1>
+      <p class="ahero-lead">Moyo writes down every move, and AI reviews the game right on your phone</p>
+      <div class="ahero-cta">
+        <a class="btn btn-accent btn-lg" href="https://apps.apple.com/app/id6842459028">Pre-order</a>
+        <a class="alink" href="#how">See how it works<i data-lucide="chevron-right"></i></a>
+      </div>
+      <div class="ahero-stage">
+        <div class="stage-photo">
+          <video class="stage-video" src="media/board.mp4" poster="media/board.jpg" muted loop playsinline preload="metadata" aria-label="Time-lapse of a real Go game on a wooden board"></video>
         </div>
-        <div class="hs in-4" aria-hidden="true">
-          <div class="hs-stage">
-            <div class="hs-board">
-              <svg class="goban hs-top" viewBox="0 0 200 200">
-                <defs><filter id="hs-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.16" numOctaves="3" seed="11"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .27  0 0 0 0 .08  0 0 0 1.4 -.55"/></filter></defs>
-                <rect class="gb-wood" x="0" y="0" width="200" height="200"/>
-                <rect class="hs-grain" x="0" y="0" width="200" height="200" filter="url(#hs-grain)"/>
-                <g class="gb-lines"><path d="M20 20H180M20 40H180M20 60H180M20 80H180M20 100H180M20 120H180M20 140H180M20 160H180M20 180H180M20 20V180M40 20V180M60 20V180M80 20V180M100 20V180M120 20V180M140 20V180M160 20V180M180 20V180"/></g>
-                <g class="gb-star"><circle cx="60" cy="60" r="2.5"/><circle cx="140" cy="60" r="2.5"/><circle cx="100" cy="100" r="2.5"/><circle cx="60" cy="140" r="2.5"/><circle cx="140" cy="140" r="2.5"/></g>
-              </svg>
-              <div class="hs-light"><i></i></div>
-              <i class="hs-side hs-sb"></i><i class="hs-side hs-stp"></i><i class="hs-side hs-sr"></i><i class="hs-side hs-sl"></i>
-              <div class="hs-stones"></div>
-            </div>
-          </div>
-          <i class="hs-f hs-f1 w"></i><i class="hs-f hs-f2 b"></i><i class="hs-f hs-f3 w"></i><i class="hs-f hs-f4 b"></i><i class="hs-f hs-f5 b"></i>
-          <div class="hs-phone">
-            <div class="hp-screen"><i class="hp-island"></i>
-              <div class="hp-top"><span class="hp-rec"><i></i>Запись</span><span class="hp-n">Ход 0</span></div>
-              <svg class="goban hp-board" viewBox="0 0 200 200">
-                <rect class="gb-wood" x="0" y="0" width="200" height="200" rx="8"/>
-                <g class="gb-lines"><path d="M20 20H180M20 40H180M20 60H180M20 80H180M20 100H180M20 120H180M20 140H180M20 160H180M20 180H180M20 20V180M40 20V180M60 20V180M80 20V180M100 20V180M120 20V180M140 20V180M160 20V180M180 20V180"/></g>
-                <g class="gb-star"><circle cx="60" cy="60" r="2.5"/><circle cx="140" cy="60" r="2.5"/><circle cx="100" cy="100" r="2.5"/><circle cx="60" cy="140" r="2.5"/><circle cx="140" cy="140" r="2.5"/></g>
-                <g class="hp-stones"></g>
-                <circle class="hp-last" cx="0" cy="0" r="4"/>
-                <path class="hp-focus" d="M-16 -8V-16H-8M8 -16H16V-8M16 8V16H8M-8 16H-16V8"/>
-              </svg>
-              <div class="hp-move"><span>Последний ход</span><b class="hp-mv">Ждём ход</b></div>
-            </div>
-          </div>
+        <div class="iphone stage-phone" aria-hidden="true">
+          <video src="media/replay-sync.mp4" poster="media/replay.webp" muted loop playsinline preload="metadata"></video>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===== Возможности: четыре вещи, у каждой картинка и ответ на главное сомнение ===== -->
-  <section id="features" aria-labelledby="feat-h">
+  <section class="afacts" aria-label="At a glance">
     <div class="wrap">
-      <div class="sec-head rv">
-        <span class="t-label">Возможности</span>
-        <h2 class="sec-title" id="feat-h">Что Moyo делает с вашей партией</h2>
+      <ul class="facts">
+        <li><i data-lucide="gift"></i><span><b>Free to start</b>AI review, play and lessons</span></li>
+        <li><i data-lucide="wifi-off"></i><span><b>Works offline</b>Recording and AI review on the device</span></li>
+        <li><i data-lucide="tablet-smartphone"></i><span><b>iPhone and iPad</b>Games sync through iCloud</span></li>
+        <li><i data-lucide="grid-3x3"></i><span><b>9, 13 and 19</b>Every standard board size</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="asetup" id="setup">
+    <div class="wrap">
+      <div class="a-head">
+        <p class="a-kicker">Setup</p>
+        <h2 class="a-title">Beside the board, not above it</h2>
       </div>
-      <div class="ft-list">
-        <article class="ft rv">
-          <div class="ft-tx">
-            <h3>Запись без бланка</h3>
-            <p>Поставьте телефон над доской, и Moyo запишет каждый ход, пока вы играете. Проверять запись после партии не нужно. Старые партии Moyo распознаёт по видео из галереи, а позицию на доске по фото.</p>
+      <div class="setup">
+        <figure class="setup-fig">
+          <div class="vf">
+            <img src="media/view.jpg" alt="A Go game seen from the side of the board, a player's arm reaching across" width="1280" height="720" loading="lazy">
+            <span class="vf-c vf-tl"></span><span class="vf-c vf-tr"></span><span class="vf-c vf-bl"></span><span class="vf-c vf-br"></span>
           </div>
-          <div class="tile-stage ft-viz" style="--w:220px">
-            <div class="vz-cam" aria-hidden="true">
-              <div class="vc-top"><span class="badge"><span class="dot"></span>Запись 32:14</span><span class="vc-move hl">Ход 47</span></div>
-              <svg class="goban" viewBox="0 0 200 200">
-                <rect class="gb-wood" x="0" y="0" width="200" height="200" rx="10"/>
-                <g class="gb-lines"><path d="M20 20H180M20 40H180M20 60H180M20 80H180M20 100H180M20 120H180M20 140H180M20 160H180M20 180H180M20 20V180M40 20V180M60 20V180M80 20V180M100 20V180M120 20V180M140 20V180M160 20V180M180 20V180"/></g>
-                <g class="gb-star"><circle cx="60" cy="60" r="2.5"/><circle cx="140" cy="60" r="2.5"/><circle cx="100" cy="100" r="2.5"/><circle cx="60" cy="140" r="2.5"/><circle cx="140" cy="140" r="2.5"/></g>
-                <g class="gb-b"><circle cx="60" cy="60" r="9"/><circle cx="80" cy="120" r="9"/><circle cx="140" cy="140" r="9"/><circle cx="120" cy="80" r="9"/><circle cx="60" cy="140" r="9"/><circle cx="100" cy="100" r="9"/></g>
-                <g class="gb-w"><circle cx="140" cy="60" r="9"/><circle cx="60" cy="100" r="9"/><circle cx="120" cy="140" r="9"/><circle cx="140" cy="100" r="9"/><circle cx="80" cy="40" r="9"/></g>
-                <circle class="gb-last" cx="100" cy="100" r="4"/>
-              </svg>
-            </div>
-          </div>
-        </article>
-        <article class="ft rv">
-          <div class="ft-tx">
-            <h3>Ошибки для вашего уровня</h3>
-            <p>KataGo оценивает каждый ход, а Moyo отмечает ошибки с учётом вашего ранга: для 15 кю потеря в 6 очков будет неточностью, а для 3 дана ошибкой. Рядом с ошибкой написано, что случилось на доске и какой ход был лучше.</p>
-          </div>
-          <div class="tile-stage ft-viz" style="--w:340px">
-            <div class="vz-box vz-why" aria-hidden="true">
-              <b class="vw-t">Ход 52 потерял 9,8 оч.</b>
-              <div class="vz-row"><span>ваша группа слева ослабла</span><span>≈ 6 оч.</span></div>
-              <div class="vz-row"><span>камни соперника ушли от атаки</span><span>≈ 4 оч.</span></div>
-              <div class="vw-best"><span>Лучший ход для 5 кю</span><b class="hl">D10</b></div>
-            </div>
-          </div>
-        </article>
-        <article class="ft rv">
-          <div class="ft-tx">
-            <h3>Задачи из ваших ошибок</h3>
-            <p>Позиции, где вы ошиблись, становятся сборником задач: в каждой надо найти ход, который вы пропустили. Есть и каталог задач, и сборники из SGF и PDF.</p>
-          </div>
-          <div class="tile-stage ft-viz" style="--w:400px">
-            <div class="vz-box vz-prob" aria-hidden="true">
-              <div class="vp-head"><b>Ошибки в дебюте</b><span>Решено 34 из 50</span></div>
-              <div class="progress"><i style="--p:.68"></i></div>
-              <div class="vz-row"><span>Задача 35, ход 18</span><span class="muted">Не решено</span></div>
-              <div class="vz-row"><span>Задача 34, ход 12</span><span class="hl">Верно</span></div>
-              <div class="vz-row"><span>Задача 33, ход 27</span><span>Решено</span></div>
-            </div>
-          </div>
-        </article>
-        <article class="ft rv">
-          <div class="ft-tx">
-            <h3>Работает без интернета</h3>
-            <p>KataGo считает прямо на телефоне, поэтому партию можно разобрать в турнирном зале. Партии переходят на iPad и Mac через iCloud.</p>
-          </div>
-          <div class="tile-stage ft-viz" style="--w:320px">
-            <div class="vz-rows" aria-hidden="true">
-              <div class="vz-row"><span>Интернет</span><span class="muted"><i data-lucide="wifi-off"></i>Нет</span></div>
-              <div class="vz-row"><span>Разбор партии</span><span class="hl">141 из 141 хода</span></div>
-              <div class="vz-row"><span>iPad</span><span>В iCloud</span></div>
-              <div class="vz-row"><span>Mac</span><span>В iCloud</span></div>
-            </div>
-          </div>
-        </article>
+          <figcaption class="setup-cap">From this angle Moyo already sees every move</figcaption>
+        </figure>
+        <ul class="setup-list">
+          <li><h3>Fits in a pocket</h3><p>A small tripod next to the board is all it takes, so you can bring it to any club.</p></li>
+          <li><h3>Out of the way</h3><p>The ultra wide camera sees the whole board from the side, so nothing stands between the players.</p></li>
+          <li><h3>Play the way you play</h3><p>Shift the board, play fast, reach across. Hands in the frame don't spoil the record.</p></li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <!-- ===== Цена ===== -->
-  <section id="pricing" aria-labelledby="price-h">
-    <div class="wrap">
-      <div class="price rv">
-        <div class="price-tx">
-          <span class="t-label">Цена</span>
-          <h2 class="sec-title" id="price-h">Запись бесплатно, разбор по подписке</h2>
-          <p>Записывать партии и вести библиотеку можно без оплаты. KataGo работает по подписке Moyo AI, её цену объявим перед выходом.</p>
-        </div>
-        <div class="price-card">
-          <div class="pc-group">
-            <div class="pc-head"><span>Бесплатно</span></div>
-            <ul class="ticks">
-              <li><i data-lucide="check"></i>Запись с камеры и из видео</li>
-              <li><i data-lucide="check"></i>Библиотека партий и SGF</li>
-              <li><i data-lucide="check"></i>Задачи из каталога</li>
-            </ul>
-          </div>
-          <div class="pc-group">
-            <div class="pc-head"><span>Moyo AI</span><span class="badge badge-accent">Неделя бесплатно</span></div>
-            <ul class="ticks">
-              <li><i data-lucide="check"></i>Разбор партий с KataGo</li>
-              <li><i data-lucide="check"></i>Игра с KataGo</li>
-              <li><i data-lucide="check"></i>Задачи из ваших ошибок</li>
-            </ul>
-          </div>
+  <section class="chapters" id="how">
+    <div class="wrap ch-grid">
+      <div class="ch-list">
+        <article class="ch" data-ch="0">
+          <p class="ch-kicker">Record</p>
+          <h2 class="ch-title">Every move written down while you play</h2>
+          <p class="ch-text">Start recording, put the phone down and forget about it. When the game ends, the full record is ready to replay move by move.</p>
+          <div class="iphone ch-phone" aria-hidden="true"><video data-src="media/replay.mp4" poster="media/replay.webp" muted loop playsinline preload="none"></video></div>
+        </article>
+        <article class="ch" data-ch="1">
+          <p class="ch-kicker">Review</p>
+          <h2 class="ch-title">See exactly where the game turned</h2>
+          <p class="ch-text">KataGo runs on your iPhone, offline. Each mistake shows the points it cost and a better move. Or send the game to your coach in one tap and get comments back inside the record.</p>
+          <div class="iphone ch-phone" aria-hidden="true"><video data-src="media/mistakes.mp4" poster="media/mistakes.webp" muted loop playsinline preload="none"></video></div>
+        </article>
+        <article class="ch" data-ch="2">
+          <p class="ch-kicker">Train</p>
+          <h2 class="ch-title">Your mistakes become your problems</h2>
+          <p class="ch-text">After each game Moyo turns the moves you got wrong into problems, so you practise the positions that actually cost you points.</p>
+          <div class="iphone ch-phone" aria-hidden="true"><video data-src="media/solve.mp4" poster="media/solve.webp" muted loop playsinline preload="none"></video></div>
+        </article>
+      </div>
+      <div class="ch-stick" aria-hidden="true">
+        <div class="iphone ch-main">
+          <video data-src="media/replay.mp4" poster="media/replay.webp" muted loop playsinline preload="none" class="on"></video>
+          <video data-src="media/mistakes.mp4" poster="media/mistakes.webp" muted loop playsinline preload="none"></video>
+          <video data-src="media/solve.mp4" poster="media/solve.webp" muted loop playsinline preload="none"></video>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===== Вопросы ===== -->
+  <section class="afeat" id="features">
+    <div class="wrap">
+      <div class="a-head">
+        <p class="a-kicker">And more</p>
+        <h2 class="a-title">Everything around the game</h2>
+      </div>
+      <div class="bento">
+        <article class="bc bc-report">
+          <div class="bc-tx"><h3 class="bc-title">A report on every game</h3><p class="bc-text">Estimated strength, points lost per move and the moves that cost the most, for both players.</p></div>
+          <div class="iphone bc-phone"><img src="media/s-report.webp" alt="Moyo game report screen" width="600" height="1304" loading="lazy"></div>
+        </article>
+        <article class="bc bc-lang">
+          <p class="bc-big">50</p>
+          <div class="bc-tx"><h3 class="bc-title">languages</h3><p class="bc-text">The whole app, in yours.</p></div>
+        </article>
+        <article class="bc bc-import">
+          <div class="bc-tx"><h3 class="bc-title">Import any game</h3><p class="bc-text">Keep every game in one place, including the ones you played before Moyo.</p></div>
+          <p class="bc-words"><span>Video</span> <span>Photo</span> <span class="hl">SGF</span> <span>Link</span> <span>Clipboard</span></p>
+        </article>
+        <article class="bc bc-library">
+          <div class="bc-tx"><h3 class="bc-title">All games in iCloud</h3><p class="bc-text">Synced between iPhone and iPad. Delete one by mistake and you have 30 days to get it back.</p></div>
+          <div class="iphone bc-phone"><img src="media/s-library.webp" alt="Moyo game library screen" width="600" height="1304" loading="lazy"></div>
+        </article>
+        <article class="bc bc-learn">
+          <div class="bc-tx"><h3 class="bc-title">Learn, then play</h3><p class="bc-text">25 short lessons on a 5×5 board. Then play a friend on one device, or play the AI.</p></div>
+          <div class="iphone bc-phone"><img src="media/s-learn.webp" alt="Moyo first lesson screen" width="600" height="1304" loading="lazy"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="aprivacy" aria-labelledby="priv-h">
+    <div class="wrap"><div class="priv">
+      <div>
+        <p class="a-kicker">Privacy</p>
+        <h2 class="a-title" id="priv-h">Your games never leave your iPhone</h2>
+      </div>
+      <ul class="priv-list">
+        <li><i data-lucide="scan-eye"></i><span><b>On-device recognition</b>The camera feed is processed on your iPhone or iPad.</span></li>
+        <li><i data-lucide="cloud-off"></i><span><b>No uploads</b>Your video is never sent anywhere.</span></li>
+      </ul>
+    </div></div>
+  </section>
+
+
+  <section class="aprice" id="pricing" aria-labelledby="price-h">
+    <div class="wrap">
+      <div class="a-head">
+        <p class="a-kicker">Pricing</p>
+        <h2 class="a-title" id="price-h">Free to start, $1 a month to record</h2>
+      </div>
+      <div class="plans">
+        <article class="plan">
+          <div class="plan-head"><h3 class="plan-name">Free</h3>
+          <p class="plan-price">$0</p>
+          <p class="plan-note">For everyone</p></div>
+          <ul class="plan-list">
+            <li><i data-lucide="check"></i>AI review of every game</li>
+            <li><i data-lucide="check"></i>Play a friend or the AI</li>
+            <li><i data-lucide="check"></i>Lessons and file import</li>
+          </ul>
+        </article>
+        <article class="plan plan-pro">
+          <div class="plan-head"><h3 class="plan-name">Recording</h3>
+          <p class="plan-price">$1<span>/month</span></p>
+          <p class="plan-note">First week free</p></div>
+          <ul class="plan-list">
+            <li><i data-lucide="check"></i>Everything in Free</li>
+            <li><i data-lucide="check"></i>Recording from the camera</li>
+            <li><i data-lucide="check"></i>Recording from a video</li>
+          </ul>
+        </article>
+      </div>
+      <div class="aprice-cta"><a class="btn btn-accent btn-lg" href="https://apps.apple.com/app/id6842459028">Pre-order</a></div>
+    </div>
+  </section>
+
   <section id="faq" aria-labelledby="faq-h">
     <div class="wrap faq">
-      <div class="sec-head rv">
-        <span class="t-label">Вопросы</span>
-        <h2 class="sec-title" id="faq-h">Частые вопросы</h2>
+      <div class="sec-head">
+        <h2 class="a-title" id="faq-h">Questions</h2>
       </div>
-      <div class="acc rv" data-single>
-        <details class="acc-item"><summary><span>Когда выйдет Moyo?</span></summary><div class="acc-body"><p>Дату выхода объявим в Telegram-канале Moyo.</p></div></details>
-        <details class="acc-item"><summary><span>Как поставить телефон?</span></summary><div class="acc-body"><p>Над доской, чтобы она целиком попадала в кадр, при хорошем свете. Подойдёт штатив с держателем для телефона.</p></div></details>
-        <details class="acc-item"><summary><span>Нужно ли проверять ходы после записи?</span></summary><div class="acc-body"><p>Нет. Moyo записывает партию сам, от первого хода до последнего.</p></div></details>
-        <details class="acc-item"><summary><span>Нужен ли интернет?</span></summary><div class="acc-body"><p>Нет. Запись и разбор работают на устройстве.</p></div></details>
-        <details class="acc-item"><summary><span>Что работает без подписки?</span></summary><div class="acc-body"><p>Запись партий, библиотека, SGF и задачи из каталога. Подписка нужна для разбора, игры с KataGo и задач из ошибок.</p></div></details>
-        <details class="acc-item"><summary><span>Есть ли версия для Android?</span></summary><div class="acc-body"><p>Нет, только iPhone и iPad на iOS 17 и Mac на macOS 15 и новее.</p></div></details>
-        <details class="acc-item"><summary><span>Можно загрузить отсканированный сборник?</span></summary><div class="acc-body"><p>Нет. Moyo читает PDF только с векторными диаграммами.</p></div></details>
+      <div class="acc" data-single>
+        <details class="acc-item"><summary><span>What tripod do I need?</span></summary><div class="acc-body"><p>Any small tripod that holds your iPhone low and to the side of the board, with the whole board in the frame. A tall stand above the board is not needed.</p></div></details>
+        <details class="acc-item"><summary><span>Does it work without internet?</span></summary><div class="acc-body"><p>Yes. Recognition and AI analysis run on your iPhone or iPad, so you can record and review a game anywhere.</p></div></details>
+        <details class="acc-item"><summary><span>Which board sizes are supported?</span></summary><div class="acc-body"><p>9×9, 13×13 and 19×19.</p></div></details>
+        <details class="acc-item"><summary><span>Can I export a game to SGF?</span></summary><div class="acc-body"><p>Yes. Any game can be shared as an SGF file in one tap, for example to your coach. Their comments and variations come back inside the record.</p></div></details>
+        <details class="acc-item"><summary><span>Does it work on iPad?</span></summary><div class="acc-body"><p>Yes, with everything the iPhone app has. Games sync between the two through iCloud.</p></div></details>
+        <details class="acc-item"><summary><span>What is free and what is paid?</span></summary><div class="acc-body"><p>AI analysis, play, lessons and file import are free for everyone. Recording a game from the camera or a video costs $1 a month, and the first week is free.</p></div></details>
       </div>
     </div>
   </section>
 
-  <!-- ===== Финал ===== -->
-  <section class="final" id="start" aria-labelledby="final-h">
+  <section class="afinal" aria-labelledby="final-h">
     <div class="wrap">
-      <div class="final-in rv">
-        <h2 class="final-title" id="final-h">Узнайте о выходе Moyo первым</h2>
-        <p>Новости о выходе публикуем в Telegram-канале. Moyo выйдет для iPhone, iPad и Mac.</p>
-        <div class="hero-cta">
-          <a class="btn btn-accent btn-xl" href="#start" data-tg><i data-lucide="send"></i>Канал в Telegram</a>
-        </div>
-      </div>
+      <img class="afinal-icon" src="img/icon-240.png" alt="" width="120" height="120" loading="lazy">
+      <h2 class="afinal-title" id="final-h">Record your next game with Moyo</h2>
+      <p class="afinal-tx">Out on the App Store on December&nbsp;24. Free to start on iPhone and iPad.</p>
+      <div class="afinal-cta"><a class="store-btn" href="https://apps.apple.com/app/id6842459028"><span class="store-btn-s">Pre-order on the</span><span class="store-btn-l">App Store</span></a></div>
     </div>
   </section>
 </main>
@@ -254,13 +267,12 @@
 <footer class="foot">
   <div class="wrap">
     <div class="foot-top">
-      <div class="foot-brand"><a class="logo" href="#top"><img src="img/icon-64.png" alt="" width="26" height="26">Moyo</a><p>Запись и разбор партий в го</p></div>
-      <nav class="foot-cols" aria-label="Подвал">
-        <div><b>Приложение</b><a href="#features">Возможности</a><a href="#pricing">Цена</a></div>
-        <div><b>Помощь</b><a href="#faq">Вопросы</a><a href="#start" data-tg>Telegram-канал</a></div>
+      <div class="foot-brand"><a class="logo" href="#top"><img src="img/icon-96.png" alt="" width="28" height="28">Moyo</a><p>Record and review Go games played on a real board</p></div>
+      <nav class="foot-cols" aria-label="Footer">
+        <div><b>Product</b><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a></div>
       </nav>
     </div>
-    <div class="foot-bottom"><span>© 2026 Moyo</span><div class="tseg" role="group" aria-label="Тема"><button class="tseg-b" role="radio" data-theme-v="light" aria-label="Светлая"><i data-lucide="sun"></i></button><button class="tseg-b" role="radio" data-theme-v="dark" aria-label="Тёмная"><i data-lucide="moon"></i></button><button class="tseg-b" role="radio" data-theme-v="system" aria-label="Как в системе"><i data-lucide="monitor"></i></button></div></div>
+    <div class="foot-bottom"><div class="foot-meta"><span>© 2026 Moyo</span><a class="foot-lang" href="ru/" hreflang="ru" lang="ru">Русский</a></div><div class="tseg" role="group" aria-label="Theme"><button class="tseg-b" role="radio" data-theme-v="light" aria-label="Light"><i data-lucide="sun"></i></button><button class="tseg-b" role="radio" data-theme-v="dark" aria-label="Dark"><i data-lucide="moon"></i></button><button class="tseg-b" role="radio" data-theme-v="system" aria-label="System"><i data-lucide="monitor"></i></button></div></div>
   </div>
 </footer>
 </body>

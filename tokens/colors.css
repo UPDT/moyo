@@ -94,7 +94,7 @@ html { -webkit-tap-highlight-color: transparent }
   --focus-field:    #358a7d;  /* фокус поля: акцент, приглушённый к серому — 3.9:1 к фону поля */
 
   --invert:         #282a2f;
-  --invert-hover:   #08090a;
+  --invert-hover:   #393b3f;  /* при наведении светлее — к фону, как светлая кнопка в тёмной теме темнеет (пользователь, 2026-11-10) */
   --invert-fg:      #ffffff;
 
   --success:        #27a644;

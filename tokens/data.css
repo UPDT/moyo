@@ -52,6 +52,7 @@
 
 /* ============ Пустое состояние, ошибка, 404 ============ */
 .state { display: grid; justify-items: center; align-content: center; gap: var(--sp-2); padding: var(--sp-12) var(--sp-6); text-align: center; border-radius: var(--r-lg) }
+.state[hidden] { display: none }   /* .state задает display: grid, без этого атрибут hidden не скрывает пустое состояние */
 .state-dashed { border: 1px dashed color-mix(in srgb, var(--text) 18%, transparent) }
 .state-ic { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: var(--sp-2); border-radius: var(--r-md); background: var(--fill); box-shadow: inset 0 0 0 1px var(--border); color: var(--text-muted) }
 .state h4 { margin: 0; font-size: var(--fs-md); line-height: var(--lh-md); letter-spacing: var(--ls-md); font-weight: var(--w-semibold) }
@@ -67,7 +68,7 @@
 .stat { display: grid; gap: var(--sp-1); padding: var(--sp-5); border-radius: var(--r-xl); background: var(--surface); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-sm) }
 .stat-head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); color: var(--text-muted); font-size: var(--fs-sm); line-height: var(--lh-sm) }
 .stat-num { font-size: var(--fs-2xl); line-height: var(--lh-2xl); letter-spacing: var(--ls-2xl); font-weight: var(--w-medium); color: var(--text); font-variant-numeric: tabular-nums }
-.stat-num small { font-size: var(--fs-md); color: var(--text-muted); font-weight: var(--w-regular); margin-left: 2px }
+.stat-num small { font-size: var(--fs-md); color: var(--text-muted); font-weight: var(--w-regular); margin-left: .4em }   /* «412 из 1 000»: при 2px подпись липла к числу */
 .stat-foot { color: var(--text-faint); font-size: var(--fs-xs); line-height: var(--lh-xs) }
 .delta { display: inline-flex; align-items: center; gap: 2px; height: 20px; padding: 0 6px; border-radius: var(--r-full); font-size: var(--fs-xs); line-height: 1; font-weight: var(--w-medium); font-variant-numeric: tabular-nums }
 .delta .lucide { width: 12px; height: 12px }
@@ -135,8 +136,8 @@
 @media (hover: hover) and (pointer: fine) { .cmt-reply:hover { color: var(--text) } }
 .composer { display: grid; grid-template-columns: 32px 1fr; gap: var(--sp-3) }
 .composer-box { display: grid; gap: var(--sp-2); padding: var(--sp-2); border-radius: var(--r-md); background: var(--fill); box-shadow: inset 0 0 0 1px var(--border);
-  transition: box-shadow var(--dur-focus) var(--ease-out) }
-.composer-box:focus-within { box-shadow: inset 0 0 0 1px var(--focus-field) }
+  transition: box-shadow var(--dur-focus-out) var(--ease-out) }
+.composer-box:focus-within { box-shadow: inset 0 0 0 1px var(--focus-field); transition-duration: var(--dur-focus) }
 .composer-box textarea { min-height: 40px; max-height: 200px; field-sizing: content; padding: var(--sp-1) var(--sp-2); border: 0; background: none; outline: none; resize: none; color: var(--text); font: inherit; font-size: var(--fs-sm); line-height: var(--lh-sm) }
 .composer-box textarea::placeholder { color: var(--text-faint) }
 .composer-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2) }

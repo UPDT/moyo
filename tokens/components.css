@@ -154,13 +154,13 @@
   width: 100%; height: var(--h-md); padding: 0 var(--sp-3); border: 0; border-radius: var(--r-sm);
   background: var(--bg-raised); box-shadow: inset 0 0 0 1px var(--border); color: var(--text);
   font: inherit; font-size: var(--fs-base); line-height: var(--lh-base); letter-spacing: var(--ls-base); font-weight: var(--w-regular);
-  transition: box-shadow var(--hd) var(--ease-hover), background-color var(--hd) var(--ease-hover);
+  transition: box-shadow var(--fd, var(--dur-focus-out)) var(--ease-hover), background-color var(--hd) var(--ease-hover);
 }
 input.input { text-overflow: ellipsis }   /* длинное значение в узком поле — многоточием, а не обрезом посреди буквы (при фокусе браузер показывает всё) */
 .input::placeholder, .textarea::placeholder { color: var(--text-faint); transition: color var(--hd) var(--ease-hover) }
-@media (hover: hover) and (pointer: fine) { :is(.input, .textarea, .select):hover { box-shadow: inset 0 0 0 1px var(--border-strong) } }
+@media (hover: hover) and (pointer: fine) { :is(.input, .textarea, .select):hover { box-shadow: inset 0 0 0 1px var(--border-strong); --fd: var(--dur-hover-in) } }
 /* фокус — тонкий контур 1px акцентом, без свечения */
-:is(.input, .textarea, .select):focus, .input.is-focus { outline: none; box-shadow: inset 0 0 0 var(--focus-width) var(--focus-field); --hd: var(--dur-focus) }
+:is(.input, .textarea, .select):focus, .input.is-focus { outline: none; box-shadow: inset 0 0 0 var(--focus-width) var(--focus-field); --hd: var(--dur-focus); --fd: var(--dur-focus) }
 :is(.input, .textarea):focus::placeholder { color: var(--text-muted) }
 /* ошибка: красный контур и в покое, и в фокусе */
 :is(.input, .textarea, .select)[aria-invalid=true] { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--danger) 70%, transparent) }
@@ -198,6 +198,8 @@ input.input { text-overflow: ellipsis }   /* длинное значение в 
 /* полоса прокрутки: тонкая, без стрелок, отстоит от края (отступ — прозрачной рамкой бегунка) */
 .listbox.up { top: auto; bottom: calc(100% + var(--sp-1)); --origin: bottom center; transform: translateY(var(--shift-sm)) scale(var(--scale-in)) }
 .listbox.up.open { transform: none }
+/* в окне с прокруткой середины список — в верхнем слое (popover, см. select.js): без рамки и полей браузера, место ставит скрипт */
+.listbox[popover] { position: fixed; inset: auto; margin: 0; border: 0; color: inherit }
 .option { display: flex; align-items: center; gap: var(--sp-2); padding: 6px var(--sp-2); border-radius: var(--r-xs); cursor: pointer;
   font-size: var(--fs-sm); line-height: var(--lh-sm); color: var(--text-secondary); --hd: var(--dur-item-out);
   transition: background-color var(--hd) var(--ease-hover), color var(--hd) var(--ease-hover) }
@@ -214,7 +216,7 @@ input.input { text-overflow: ellipsis }   /* длинное значение в 
 /* иконка слева / элемент справа (kbd, кнопка очистки) */
 .input-wrap { position: relative; display: block }
 .input-wrap > .lucide { position: absolute; left: var(--sp-3); top: 50%; transform: translateY(-50%); color: var(--text-faint); pointer-events: none;
-                        transition: color var(--dur-hover-out) var(--ease-hover) }
+                        transition: color var(--dur-focus-out) var(--ease-hover) }
 .input-wrap > .lucide ~ .input { padding-left: 36px }            /* 12 + иконка 16 + 8 */
 .input-wrap:focus-within > .lucide { color: var(--text-muted); transition-duration: var(--dur-focus) }
 .input-wrap > .trail { position: absolute; right: var(--sp-2); top: 50%; transform: translateY(-50%); display: flex; align-items: center }
@@ -280,7 +282,17 @@ input.input { text-overflow: ellipsis }   /* длинное значение в 
 @media (pointer: coarse) { .seg button::after { content: ""; position: absolute; inset: -8px 0 } }
 
 /* Вкладки: линия под активной едет между вкладками */
-.tabs { position: relative; display: flex; gap: var(--sp-1); box-shadow: inset 0 -1px 0 var(--border-subtle) }
+.tabs { position: relative; display: flex; gap: var(--sp-1); box-shadow: inset 0 -1px 0 var(--border-subtle); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none }
+.tabs::-webkit-scrollbar { display: none }
+.tabs > .tab { flex: none }
+/* Вкладки не влезли: край, за которым есть еще, гаснет (иначе вкладка обрезана посередине слова и не видно, что ряд прокручивается) */
+@property --tabs-l { syntax: '<length>'; inherits: false; initial-value: 0px }
+@property --tabs-r { syntax: '<length>'; inherits: false; initial-value: 0px }
+@keyframes tabs-edge { 0% { --tabs-l: 0px; --tabs-r: 40px } 12% { --tabs-l: 40px } 88% { --tabs-r: 40px } 100% { --tabs-l: 40px; --tabs-r: 0px } }
+@supports (animation-timeline: scroll()) {
+  .tabs { animation: tabs-edge linear both; animation-timeline: scroll(self inline);
+    mask-image: linear-gradient(to right, transparent, #000 var(--tabs-l), #000 calc(100% - var(--tabs-r)), transparent) }
+}
 .tab { position: relative; height: 40px; padding: 0 var(--sp-3); white-space: nowrap; border: 0; background: none; border-radius: var(--r-sm) var(--r-sm) 0 0;
   font: inherit; font-size: var(--fs-base); line-height: var(--lh-base); font-weight: var(--w-medium); color: var(--text-muted); cursor: pointer;
   transition: color var(--hd) var(--ease-hover), outline-color var(--dur-focus) var(--ease-out); outline-offset: -2px }
@@ -434,6 +446,7 @@ dialog:modal, [data-modal-layer] { overscroll-behavior: contain }
   .table-stack thead tr, .table-stack tbody tr { box-shadow: inset 0 -1px 0 var(--border-subtle) }
   .table-stack thead :is(th, td):first-child { display: none }
   .table-stack :is(th, td) { height: auto; padding: 0; border-radius: 0; white-space: normal }
+  .table-stack thead th, .table-stack thead th.num { text-align: left }   /* под значениями, а не вправо, как в широкой таблице */
   .table-stack thead th { padding: var(--sp-3) 0; font-size: var(--fs-md); line-height: var(--lh-md); color: var(--text); font-weight: var(--w-medium) }
   .table-stack tbody th { grid-column: 1 / -1; padding-top: var(--sp-3); color: var(--text-muted); font-weight: var(--w-regular) }
   .table-stack tbody td { display: flex; align-items: center; min-height: 36px; color: var(--text); font-weight: var(--w-medium) }
