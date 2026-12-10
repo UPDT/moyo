@@ -6,7 +6,7 @@
 - Records over-the-board Go games from the iPhone camera (9×9, 13×13, 19×19), or from a video or a photo of a position.
 - Reviews games with KataGo, one of the strongest Go programs, running on the device: points lost per move, the biggest mistakes, estimated strength.
 - Explains mistakes in plain words with Apple's on-device model where Apple Intelligence is available.
-- Play the AI at your level, or a friend face to face on one iPhone or iPad.
+- Play an AI trained on human games that plays like a person of your level (20 kyu to 9 dan), or a friend face to face on one iPhone or iPad.
 - 25 interactive lessons for beginners; life-and-death problems with a problem of the day; a joseki explorer.
 - SGF import and export; iCloud sync between iPhone and iPad; Apple Watch companion; Live Activity while recording.
 - Battery: the screen dims or goes black while recording, and the networks run on Apple's Neural Engine; a tournament mode removes the AI for events that forbid it.
