@@ -13,7 +13,7 @@
 - Languages: English, Japanese, Korean, Chinese (Simplified and Traditional), Russian.
 
 ## Price
-Free: AI review, play, lessons, problems and file import. Recording from the camera or a video: $1 a month, first week free.
+Free: play, lessons, AI review, SGF, photos of a board with scoring, 120 problems and the first 5 minutes of each recording. Moyo Pro (whole recordings, all 2,700+ problems, Apple Watch app): $1.99 a month, first week free; Christmas price $0.99 a month for those who subscribe by 7 January 2027, kept while subscribed.
 
 ## Privacy
 No data collected. Recognition and AI run on the device; games sync only through the user's private iCloud.
