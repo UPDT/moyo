@@ -1,0 +1,24 @@
+# Moyo
+
+> Moyo is a Go (baduk, weiqi, igo) app for iPhone, iPad and Apple Watch by UPDT d. o. o. Set an iPhone beside a real Go board and Moyo records every move with on-device computer vision; KataGo AI then reviews the game on the device and shows the mistakes. It also teaches Go to beginners and offers daily Go problems. No account, no tracking, works offline.
+
+## What it does
+- Records over-the-board Go games from the iPhone camera (9×9, 13×13, 19×19), or from a video or a photo of a position.
+- Reviews games with KataGo, one of the strongest Go programs, running on the device: points lost per move, the biggest mistakes, estimated strength.
+- Explains mistakes in plain words with Apple's on-device model where Apple Intelligence is available.
+- Play the AI at your level, or a friend face to face on one iPhone or iPad.
+- 25 interactive lessons for beginners; life-and-death problems with a problem of the day; a joseki explorer.
+- SGF import and export; iCloud sync between iPhone and iPad; Apple Watch companion; Live Activity while recording.
+- Languages: English, Japanese, Korean, Chinese (Simplified and Traditional), Russian.
+
+## Price
+Free: AI review, play, lessons, problems and file import. Recording from the camera or a video: $1 a month, first week free.
+
+## Privacy
+No data collected. Recognition and AI run on the device; games sync only through the user's private iCloud.
+
+## Links
+- [Home](https://moyo.updt.cc/)
+- [Русская версия](https://moyo.updt.cc/ru/)
+- [Support](https://moyo.updt.cc/support/): moyo@updt.cc
+- [Privacy policy](https://moyo.updt.cc/privacy/)
