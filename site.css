@@ -132,3 +132,12 @@ ul, ol { padding: 0; list-style: none }
 .rules-tx { display: flex; align-items: center; gap: var(--sp-3) }
 .rules-tx .rules-n { width: 32px; height: 32px; font-size: 15px; flex: none }
 .rules-tx h3 { margin: 0 }
+
+/* Языки: переключатель в подвале и шрифты для японского, корейского, китайского */
+.foot-langs { display: inline-flex; flex-wrap: wrap; gap: 4px 14px }
+.foot-lang[aria-current="page"] { color: var(--text) }
+html:lang(ja) { --font-sans: "Inter", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", "Noto Sans JP", sans-serif }
+html:lang(ko) { --font-sans: "Inter", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif }
+html:lang(zh-Hant) { --font-sans: "Inter", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif }
+html:lang(ja), html:lang(zh-Hant) { line-break: strict }
+html:lang(ko) { word-break: keep-all }

@@ -11,7 +11,7 @@
 - Needs only a small tripod beside the board, not a stand above it; recording continues if the board is shifted or a hand crosses it.
 - SGF import and export; iCloud sync between iPhone and iPad; Apple Watch companion; Live Activity while recording.
 - Battery: the screen dims or goes black while recording, and the networks run on Apple's Neural Engine; a tournament mode removes the AI for events that forbid it.
-- Languages: the app is in 50 languages; this site is in English and Russian.
+- Languages: the app is in 50 languages; this site is in English, Russian, Japanese, Korean and Traditional Chinese.
 
 ## Price
 Free: play, lessons, AI review, problems from your mistakes, SGF, photos of a board with scoring and the first 5 minutes of each recording. Moyo Pro (whole recordings from the camera and video, problems from digital PDF books, AI help with problems, recording control on Apple Watch): $1.99 a month, first week free; Christmas price $0.99 a month for those who subscribe by 7 January 2027, kept while subscribed.
@@ -22,5 +22,8 @@ No data collected. Recognition and AI run on the device; games sync only through
 ## Links
 - [Home](https://moyo.updt.cc/)
 - [Русская версия](https://moyo.updt.cc/ru/)
+- [日本語版](https://moyo.updt.cc/ja/)
+- [한국어](https://moyo.updt.cc/ko/)
+- [繁體中文版](https://moyo.updt.cc/zh-hant/)
 - [Support](https://moyo.updt.cc/support/): moyo@updt.cc
 - [Privacy policy](https://moyo.updt.cc/privacy/)

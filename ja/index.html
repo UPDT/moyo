@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="ja" data-store="moyo" data-theme-default="light" data-accent-default="moyo" data-auth="guest">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-itunes-app" content="app-id=6842459028">
+<meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="canonical" href="https://moyo.updt.cc/ja/">
+<link rel="alternate" hreflang="en" href="https://moyo.updt.cc/">
+<link rel="alternate" hreflang="ru" href="https://moyo.updt.cc/ru/">
+<link rel="alternate" hreflang="ja" href="https://moyo.updt.cc/ja/">
+<link rel="alternate" hreflang="ko" href="https://moyo.updt.cc/ko/">
+<link rel="alternate" hreflang="zh-Hant" href="https://moyo.updt.cc/zh-hant/">
+<link rel="alternate" hreflang="x-default" href="https://moyo.updt.cc/">
+<meta property="og:url" content="https://moyo.updt.cc/ja/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Moyo：一生楽しめるゲーム。囲碁を覚え、碁盤で打ち、一手ごとに強くなる">
+<meta property="og:description" content="最初の一石から囲碁を始めよう。本物の碁盤で打つあいだ、横に置いたミニ三脚のiPhoneが一手ずつ棋譜を記録。対局後はKataGoのAIで検討し、自分の悪手やPDFの囲碁の本から作った詰碁を解けます。iPhone・iPad対応。">
+<meta property="og:image" content="https://moyo.updt.cc/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Moyo">
+<meta property="og:image:alt" content="Moyo, the Go app">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Moyo：一生楽しめるゲーム。囲碁を覚え、碁盤で打ち、一手ごとに強くなる">
+<meta name="twitter:description" content="最初の一石から囲碁を始めよう。本物の碁盤で打つあいだ、横に置いたミニ三脚のiPhoneが一手ずつ棋譜を記録。対局後はKataGoのAIで検討し、自分の悪手やPDFの囲碁の本から作った詰碁を解けます。iPhone・iPad対応。">
+<meta name="twitter:image" content="https://moyo.updt.cc/img/og.png">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="keywords" content="囲碁, 囲碁 アプリ, 囲碁 棋譜 記録, 棋譜 自動記録, 棋譜 アプリ, 碁盤 撮影, 囲碁 ルール, 囲碁 初心者, 囲碁 入門, 詰碁, 詰碁 アプリ, 囲碁 AI, KataGo, 囲碁 検討, 二人で遊べる ボードゲーム, iPad 対戦, SGF, igo, Go">
+<title>Moyo：囲碁を覚えて、本物の碁盤で打って、棋譜を自動記録</title>
+<meta name="description" content="最初の一石から囲碁を始めよう。本物の碁盤で打つあいだ、横に置いたミニ三脚のiPhoneが一手ずつ棋譜を記録。対局後はKataGoのAIで検討し、自分の悪手やPDFの囲碁の本から作った詰碁を解けます。iPhone・iPad対応。">
+<link rel="preload" href="../fonts/GeneralSans-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/GeneralSans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../tokens/colors.css">
+<link rel="stylesheet" href="../tokens/accents.css">
+<link rel="stylesheet" href="../tokens/palettes.css">
+<link rel="stylesheet" href="../tokens/motion.css">
+<link rel="stylesheet" href="../tokens/type.css">
+<link rel="stylesheet" href="../tokens/space.css">
+<link rel="stylesheet" href="../tokens/scrollbar.css">
+<link rel="stylesheet" href="../tokens/icons.css">
+<link rel="stylesheet" href="../tokens/components.css">
+<link rel="stylesheet" href="../tokens/layers.css">
+<link rel="stylesheet" href="../tokens/data.css">
+<link rel="stylesheet" href="../tokens/nav.css">
+<link rel="stylesheet" href="../tokens/soft.css">
+<link rel="stylesheet" href="../moyo.css">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../apple.css">
+<link rel="preload" as="image" href="../media/board.jpg">
+<script src="../js/theme.js"></script>
+<script>document.documentElement.classList.add('js')</script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="../js/scroll-lock.js" defer></script>
+<script src="../js/layers.js" defer></script>
+<script src="../js/data.js" defer></script>
+<script src="../js/nav.js" defer></script>
+<script src="../js/scrollbar.js" defer></script>
+<script src="../site.js" defer></script>
+<script src="../apple.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://moyo.updt.cc/#org", "name": "UPDT d. o. o.", "url": "https://updt.cc/", "email": "moyo@updt.cc", "logo": "https://moyo.updt.cc/img/icon-240.png"}, {"@type": "WebSite", "@id": "https://moyo.updt.cc/#site", "url": "https://moyo.updt.cc/", "name": "Moyo", "inLanguage": ["en", "ru", "ja", "ko", "zh-Hant"], "publisher": {"@id": "https://moyo.updt.cc/#org"}}, {"@type": "MobileApplication", "@id": "https://moyo.updt.cc/#app", "name": "Moyo", "alternateName": ["Moyo Go", "Moyo – Go Game: Learn & Record"], "url": "https://moyo.updt.cc/ja/", "description": "iPhone・iPad用の囲碁アプリ：初心者向けの25のレッスン、友だちやAIとの対局、碁盤の横のミニ三脚に置いたiPhoneで本物の碁盤の対局を棋譜に記録、端末内のKataGoで検討、自分の悪手やPDFの電子書籍から作る詰碁。アカウント不要、オフラインで動作。", "inLanguage": "ja", "operatingSystem": "iOS 17 or later, iPadOS, watchOS", "applicationCategory": "GameApplication", "applicationSubCategory": "Board game", "genre": ["Board", "Strategy", "Education"], "image": "https://moyo.updt.cc/img/icon-240.png", "screenshot": ["https://moyo.updt.cc/media/s-report.webp", "https://moyo.updt.cc/media/s-library.webp", "https://moyo.updt.cc/media/s-learn.webp", "https://moyo.updt.cc/media/book.webp"], "featureList": ["初心者向けの25のレッスン", "1台で友だちと、またはAIと対局", "碁盤の横のミニ三脚に置いたiPhoneのカメラで本物の碁盤の対局を記録", "端末内のKataGoでAI検討", "自分の悪手から作る詰碁", "PDFの電子書籍とSGF問題集から詰碁", "SGFの読み込みと書き出し", "iPhoneとiPadのiCloud同期", "Apple Watchで記録を操作", "オフラインで動作"], "offers": [{"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "JPY"}, {"@type": "Offer", "name": "Moyo Pro", "price": "150", "priceCurrency": "JPY", "description": "月額サブスクリプション、最初の1週間は無料。2027年1月7日までのクリスマス価格、その後は月額¥300。購読を続けるかぎりクリスマス価格のままです。", "priceValidUntil": "2027-01-07"}], "publisher": {"@id": "https://moyo.updt.cc/#org"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "始めるのに碁盤は必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。iPhoneやiPadで覚えて打てます。1台を向かい合わせに置けば二人で対局でき、盤は本物の木目、石は瑪瑙です。本物の碁盤を手に入れたら、Moyoがその対局を記録します。"}}, {"@type": "Question", "name": "囲碁をまったく知りません。何から始めればいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "Moyoを開いて「囲碁ははじめて」を選ぶと、すぐ最初のレッスンが始まります。25の短いレッスンで小さな盤を使ってルールを一つずつ覚え、そのあといちばんやさしいAIと初めての9路盤を打ち、自分の悪手を問題として解き直せます。"}}, {"@type": "Question", "name": "囲碁は難しいですか？", "acceptedAnswer": {"@type": "Answer", "text": "ルールは数分で覚えられます。交互に石を置き、まわりの空いた点（呼吸点）がなくなった石は取られます。Moyoの25の短いレッスンで、最初の一石から一局を打てるところまで進めます。"}}, {"@type": "Question", "name": "本物の碁盤で打った対局の棋譜はどうやって取りますか？", "acceptedAnswer": {"@type": "Answer", "text": "盤全体が映るように碁盤の横の小さな三脚にiPhoneを置き、「記録」をタップして打つだけ。Moyoが一手ずつ認識し、終局すると棋譜を保存します。並べ直したり、AIで検討したり、SGFファイルとして共有したりできます。"}}, {"@type": "Question", "name": "棋譜を取ったことがありません。取る価値はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "あります。棋譜は上達のいちばんの近道です。どこで形勢が変わったか、どの手が大きく損をしたか、何がよかったかがわかります。Moyoなら書き取る必要がないので、盤と相手に集中できます。"}}, {"@type": "Question", "name": "どんな三脚が必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "iPhoneを碁盤の横の低い位置に固定でき、四隅がすべて画面に入る小さな三脚なら何でも大丈夫です。盤の真上の高いスタンドはいりません。"}}, {"@type": "Question", "name": "四隅に印をつけたり、碁盤を固定したりする必要はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。Moyoは碁盤を自動で見つけ、盤が動いたり手が映り込んだりしても記録を続けます。"}}, {"@type": "Question", "name": "手持ちの囲碁の本の詰碁を解けますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。図がベクター形式で描かれたPDFの電子書籍なら、Moyoが図をすべて盤上で解ける問題にします。紙の本をスキャンしたものには対応していません。ネットのSGF問題集も読み込めます。"}}, {"@type": "Question", "name": "インターネットなしで使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。認識もAIの解析もiPhoneやiPadの中で動きます。AI（約200MB）は最初に使うときに一度だけダウンロードされます。"}}, {"@type": "Question", "name": "対応している盤の大きさは？", "acceptedAnswer": {"@type": "Answer", "text": "9路、13路、19路。日本ルールと中国ルール、置き碁に対応しています。"}}, {"@type": "Question", "name": "棋譜を先生に見せられますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。どの対局もSGFファイルとして共有できます。SGFはどの囲碁ソフトでも読める標準の棋譜形式で、先生のコメントや変化図もそのまま戻ってきます。"}}, {"@type": "Question", "name": "iPadでも使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。iPhone版のすべての機能が使えます。対局はiCloudで両方に同期されます。"}}, {"@type": "Question", "name": "何が無料で、何が有料ですか？", "acceptedAnswer": {"@type": "Answer", "text": "レッスン、対局、AI検討、悪手から作る詰碁、碁盤の写真、SGF、各記録の最初の5分は無料です。Moyo Proでは、カメラや動画から対局をまるごと記録、PDFの電子書籍からの詰碁、詰碁のAIヒント、Apple Watchでの記録操作が使えて月額¥300、最初の1週間は無料です。クリスマス価格：1月7日までに登録すると月額¥150、購読を続けるかぎりこの価格のままです。"}}, {"@type": "Question", "name": "MoyoのAIは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "KataGo。オープンソースで最強クラスの囲碁AIの一つです。端末の中で動き、20級から九段まで人間らしく打ち、あなたの対局を検討します。"}}, {"@type": "Question", "name": "囲碁とバドゥク、圍棋は同じゲームですか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。英語ではGo、韓国ではバドゥク（바둑）、中国では圍棋（围棋）と呼ばれます。同じゲーム、同じルールです。"}}]}, {"@type": "VideoObject", "name": "Moyo：一生楽しめるゲーム", "description": "40秒でわかるMoyo：本物の碁盤での対局、横に置いたミニ三脚、一手ずつの記録、KataGoでの検討、悪手や囲碁の電子書籍から作る詰碁、レッスン、iPad 1台での二人対局。", "thumbnailUrl": "https://moyo.updt.cc/media/moyo-promo.webp", "contentUrl": "https://moyo.updt.cc/media/moyo-promo.mp4", "uploadDate": "2026-12-12", "duration": "PT41S", "publisher": {"@id": "https://moyo.updt.cc/#org"}}]}</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Moyo ホーム"><img src="../img/icon-96.png" alt="" width="28" height="28">Moyo</a>
+    <nav class="navmenu" aria-label="メイン"><a class="nav-link" href="#learn">はじめて</a><a class="nav-link" href="#record">記録</a><a class="nav-link" href="#review">検討</a><a class="nav-link" href="#story">ストーリー</a><a class="nav-link" href="#pricing">料金</a></nav>
+    <div class="nav-end"><div class="nav-guest"><a class="btn btn-accent btn-sm" href="https://apps.apple.com/app/id6842459028">予約注文</a></div></div>
+    <button class="burger" id="burger" aria-label="メニュー" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
+  </div>
+</header>
+<div class="mnav" id="mnav" data-modal-layer role="dialog" aria-modal="true" aria-label="ナビゲーション"><div class="mnav-in">
+  <nav class="mnav-list" id="mnav-list"></nav>
+  <div class="mnav-actions">
+    <div class="m-guest"><a class="btn btn-accent" href="https://apps.apple.com/app/id6842459028">予約注文</a></div>
+    <div class="mtheme"><span>テーマ</span><div class="tseg" role="group" aria-label="テーマ"><button class="tseg-b" role="radio" data-theme-v="light" aria-label="ライト"><i data-lucide="sun"></i></button><button class="tseg-b" role="radio" data-theme-v="dark" aria-label="ダーク"><i data-lucide="moon"></i></button><button class="tseg-b" role="radio" data-theme-v="system" aria-label="自動"><i data-lucide="monitor"></i></button></div></div>
+  </div>
+</div></div>
+
+<main id="top">
+  <section class="ahero">
+    <div class="wrap">
+      <h1 class="ahero-title">一生楽しめるゲーム</h1>
+      <p class="ahero-lead">最初の一石から囲碁を始めましょう。本来の楽しみ方そのままに、本物の碁盤をはさんで友だちと打つあいだ、Moyoが静かに一手ずつ書き留めます。あとはAIと一緒に、自分の失敗から学ぶだけ。</p>
+      <div class="ahero-cta">
+        <a class="btn btn-accent btn-lg" href="https://apps.apple.com/app/id6842459028">予約注文</a>
+        <a class="alink" href="#film">動画を見る<i data-lucide="chevron-right"></i></a>
+      </div>
+      <div class="ahero-stage">
+        <div class="stage-photo">
+          <video class="stage-video" src="../media/board.mp4" poster="../media/board.jpg" muted loop playsinline preload="metadata" aria-label="木の碁盤で打たれる実際の対局のタイムラプス"></video>
+        </div>
+        <div class="iphone stage-phone" aria-hidden="true">
+          <video src="../media/replay-sync.mp4" poster="../media/replay.webp" muted loop playsinline preload="metadata"></video>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="afacts" aria-label="概要">
+    <div class="wrap"><ul class="facts"><li><i data-lucide="gift"></i><span><b>無料で始められる</b>レッスン、対局、AI検討</span></li><li><i data-lucide="users"></i><span><b>向かい合って</b>本物の碁盤でも、iPad 1台でも</span></li><li><i data-lucide="tent"></i><span><b>ポケットサイズの三脚</b>碁盤の上ではなく、横に置くだけ</span></li><li><i data-lucide="plane"></i><span><b>オフラインで動く</b>AIは端末内、アカウント不要</span></li></ul></div>
+  </section>
+
+  <section class="apaths" aria-label="概要">
+    <div class="wrap"><div class="paths"><a class="path" href="#learn"><i data-lucide="sprout"></i><span><b>囲碁ははじめて？</b>ルールは数分で覚えられます。iPadやiPhone 1台で、本物の木目と瑪瑙の碁石の盤を使って友だちと対局。</span><i class="path-go" data-lucide="chevron-right"></i></a><a class="path" href="#record"><i data-lucide="video"></i><span><b>もう打っている？</b>本物の碁盤の対局をミニ三脚で記録し、AIで検討して、手持ちの本の詰碁も解けます。</span><i class="path-go" data-lucide="chevron-right"></i></a></div></div>
+  </section>
+
+  <section class="asetup" id="learn">
+    <div class="wrap">
+      <div class="a-head"><p class="a-kicker">はじめての方へ</p><h2 class="a-title">今日から始めよう。碁盤はいりません。</h2><p class="a-lead">ルールはシンプル、奥深さは無限。SNSを眺める10分を、囲碁の10分に。</p></div>
+      <div class="setup setup-learn">
+        <figure class="setup-fig"><img class="ipad-shot" src="../media/ipad-together.webp" alt="iPad 1台で二人対局：本物の木目の碁盤と瑪瑙の碁石" width="820" height="1180" loading="lazy"></figure>
+        <ul class="setup-list"><li><h3>ゼロから始められる</h3><p>囲碁を何も知らなくても大丈夫。最初のレッスンは石を一つ置くところから。25の短いレッスンで、打ちながらルールを一つずつ覚えます。無料。</p></li><li><h3>1台で二人対局</h3><p>iPadやiPhoneを二人のあいだに平らに置けば、友だちや家族、お子さんとすぐに対局できます。画面はそれぞれの側を向き、アカウントも待ち時間もいりません。</p></li><li><h3>本物のような碁盤</h3><p>写真から作った木目と本物の瑪瑙の碁石。お好みで石音も。アニメ風の絵ではなく、打ち手が愛する盤そのものです。</p></li><li><h3>ちょうどいい相手</h3><p>人間の対局で学んだAIが、あなたと同じくらいの強さの人のように打ちます。20級から九段まで、機内モードでも。</p></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="arules" id="rules" aria-labelledby="rules-h">
+    <div class="wrap">
+      <div class="a-head"><p class="a-kicker">囲碁のルール</p><h2 class="a-title" id="rules-h">1分でわかる囲碁のルール</h2><p class="a-lead">囲碁をまったく知らなくても、4枚の絵で打てるようになります。</p></div>
+      <ol class="rules"><li><img src="../media/rule-1.webp" alt="交互に打つ" width="720" height="720" loading="lazy"><div class="rules-tx"><span class="rules-n">1</span><h3>交互に打つ</h3></div><p>黒と白が交互に、線の交点に石を一つずつ置きます。黒が先番。置いた石は動きません。</p></li><li><img src="../media/rule-2.webp" alt="石は呼吸する" width="720" height="720" loading="lazy"><div class="rules-tx"><span class="rules-n">2</span><h3>石は呼吸する</h3></div><p>石のすぐ隣の空いている点が、その石の呼吸点（ダメ）です。</p></li><li><img src="../media/rule-3.webp" alt="石を取る" width="720" height="720" loading="lazy"><div class="rules-tx"><span class="rules-n">3</span><h3>石を取る</h3></div><p>最後の呼吸点をふさぐと、その石は取られて盤から取り除かれます。</p></li><li><img src="../media/rule-4.webp" alt="地を囲む" width="720" height="720" loading="lazy"><div class="rules-tx"><span class="rules-n">4</span><h3>地を囲む</h3></div><p>空いている場所を石で囲みます。多く囲んだほうの勝ち。</p></li></ol>
+      <p class="rules-more">アプリでは25のインタラクティブなレッスンで、最初の一石からアタリ、コウ、眼、地の数え方まで順番に学べます。一手ごとに正解かどうかと理由を教えてくれます。 <b>そのあとは、いちばんやさしいAIと初めての9路盤の対局へ。</b></p>
+    </div>
+  </section>
+
+  <section class="awhy" id="live">
+    <div class="wrap">
+      <div class="a-head"><p class="a-kicker">本物の碁盤で打つ理由</p><h2 class="a-title">対面の一局に代わるものはない</h2></div>
+      <ul class="why"><li><i data-lucide="hand"></i><h3>木の盤と石</h3><p>指にのる石の重み、盤に響く石音、部屋の向こうからでも見える一局。</p></li><li><i data-lucide="message-circle"></i><h3>向かいに座る相手</h3><p>目くばせ、笑い声、終局後の感想戦。囲碁は2500年ものあいだ、人と人が一緒に過ごす時間でした。</p></li><li><i data-lucide="smartphone"></i><h3>スマホは邪魔をしない</h3><p>打ち手のあいだに画面はありません。スマホは碁盤の横で画面を暗くし、ただ対局を見守ります。</p></li></ul>
+    </div>
+  </section>
+
+  <section class="asetup" id="record">
+    <div class="wrap">
+      <div class="a-head"><p class="a-kicker">記録</p><h2 class="a-title">機材は少なく。囲碁はたっぷり。</h2><p class="a-lead">ほかの記録アプリは碁盤の真上に背の高いスタンドを求めます。Moyoに必要なのは、横に置くポケットサイズの三脚だけ。囲碁クラブにも、カフェにも、大会にも持っていけます。</p></div>
+      <div class="setup">
+        <figure class="setup-fig">
+          <div class="vf">
+            <img src="../media/view.jpg" alt="碁盤の横から見た対局。打ち手の腕が盤の上にのびている" width="1280" height="720" loading="lazy">
+            <span class="vf-c vf-tl"></span><span class="vf-c vf-tr"></span><span class="vf-c vf-bl"></span><span class="vf-c vf-br"></span>
+          </div>
+          <figcaption class="setup-cap">碁盤の横からでも、Moyoはすべての手を見ています</figcaption>
+        </figure>
+        <ul class="setup-list"><li><h3>ポケットに入る</h3><p>碁盤の横に小さなMagSafe三脚かクリップ式三脚を置くだけ。</p></li><li><h3>真上ではなく横から</h3><p>超広角カメラが横から盤全体をとらえます。打ち手のあいだには何もありません。</p></li><li><h3>いつもどおりに打てる</h3><p>碁盤を動かしても、早打ちしても、手をのばしても大丈夫。手が映り込んでも棋譜は崩れず、四隅の印付けもいりません。</p></li><li><h3>大会の一日ももつ</h3><p>記録中は画面が暗く、または真っ黒になり、ニューラルネットワークはAppleのNeural Engineで動きます。バッテリーにやさしく、インターネットも不要です。</p></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapters" id="review">
+    <div class="wrap ch-grid">
+      <div class="ch-list">
+        <article class="ch" data-ch="0">
+          <p class="ch-kicker">記録</p>
+          <h2 class="ch-title">打っているあいだに棋譜ができる</h2>
+          <p class="ch-text">記録を始めたらスマホを置いて、あとは忘れてください。終局すると、一手ずつ並べ直せる棋譜ができあがっています。</p>
+          <div class="iphone ch-phone" aria-hidden="true"><video data-src="../media/replay.mp4" poster="../media/replay.webp" muted loop playsinline preload="none"></video></div>
+        </article>
+        <article class="ch" data-ch="1">
+          <p class="ch-kicker">検討</p>
+          <h2 class="ch-title">一手ごとに学ぶ</h2>
+          <p class="ch-text">KataGoがiPhoneの中で、オフラインで動きます。悪手ごとに損した目数とよりよい手を表示。ワンタップで先生に棋譜を送ることもできます。</p>
+          <div class="iphone ch-phone" aria-hidden="true"><video data-src="../media/mistakes.mp4" poster="../media/mistakes.webp" muted loop playsinline preload="none"></video></div>
+        </article>
+        <article class="ch" data-ch="2">
+          <p class="ch-kicker">練習</p>
+          <h2 class="ch-title">自分の悪手が詰碁になる</h2>
+          <p class="ch-text">対局のたびに、Moyoがあなたの悪手を問題にします。実際に目数を損した局面こそを練習できます。</p>
+          <div class="iphone ch-phone" aria-hidden="true"><video data-src="../media/solve.mp4" poster="../media/solve.webp" muted loop playsinline preload="none"></video></div>
+        </article>
+        <article class="ch" data-ch="3">
+          <p class="ch-kicker">本</p>
+          <h2 class="ch-title">手持ちの本の詰碁を解く</h2>
+          <p class="ch-text">PDFの囲碁の電子書籍や、ネットのSGF問題集を読み込むと、図がすべて盤上で解ける問題になります。わからなければAIが答えを見つけます。</p>
+          <div class="iphone ch-phone" aria-hidden="true"><video data-src="../media/book.mp4" poster="../media/book.webp" muted loop playsinline preload="none"></video></div>
+        </article>
+      </div>
+      <div class="ch-stick" aria-hidden="true">
+        <div class="iphone ch-main">
+          <video data-src="../media/replay.mp4" poster="../media/replay.webp" muted loop playsinline preload="none" class="on"></video>
+          <video data-src="../media/mistakes.mp4" poster="../media/mistakes.webp" muted loop playsinline preload="none"></video>
+          <video data-src="../media/solve.mp4" poster="../media/solve.webp" muted loop playsinline preload="none"></video>
+          <video data-src="../media/book.mp4" poster="../media/book.webp" muted loop playsinline preload="none"></video>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="afilm" id="film">
+    <div class="wrap">
+      <div class="a-head"><p class="a-kicker">動画</p><h2 class="a-title">40秒でわかるMoyo</h2></div>
+      <div class="film"><video src="../media/moyo-promo.mp4" poster="../media/moyo-promo.webp" controls playsinline preload="none" aria-label="Moyoの紹介動画：本物の碁盤での対局、ミニ三脚、AI検討、悪手や本から作る詰碁、レッスン、二人対局"></video></div>
+      <p class="film-links">スマホ向けの縦長版： <a href="../media/moyo-promo-vertical.mp4">見る</a></p>
+    </div>
+  </section>
+
+  <section class="afeat" id="features">
+    <div class="wrap">
+      <div class="a-head"><p class="a-kicker">ほかにも</p><h2 class="a-title">対局のまわりのすべてを</h2></div>
+      <div class="bento">
+        <article class="bc bc-report">
+          <div class="bc-tx"><h3 class="bc-title">一局ごとのレポート</h3><p class="bc-text">推定棋力、一手ごとの損失、いちばん大きかった悪手を、両対局者について表示。</p></div>
+          <div class="iphone bc-phone"><img src="../media/s-report.webp" alt="Moyoの対局レポート画面" width="600" height="1304" loading="lazy"></div>
+        </article>
+        <article class="bc bc-lang">
+          <p class="bc-big">50</p>
+          <div class="bc-tx"><h3 class="bc-title">言語</h3><p class="bc-text">アプリ全体が、あなたの言葉で。</p></div>
+        </article>
+        <article class="bc bc-import">
+          <div class="bc-tx"><h3 class="bc-title">どんな対局も読み込める</h3><p class="bc-text">Moyoを使う前に打った対局も含めて、すべてを一か所に。</p></div>
+          <p class="bc-words"><span>動画</span> <span>写真</span> <span class="hl">SGF</span> <span>リンク</span> <span>クリップボード</span></p>
+        </article>
+        <article class="bc bc-library">
+          <div class="bc-tx"><h3 class="bc-title">すべての対局をiCloudに</h3><p class="bc-text">iPhoneとiPadのあいだで同期。うっかり消しても30日以内なら元に戻せます。</p></div>
+          <div class="iphone bc-phone"><img src="../media/s-library.webp" alt="Moyoの対局ライブラリ画面" width="600" height="1304" loading="lazy"></div>
+        </article>
+        <article class="bc bc-learn">
+          <div class="bc-tx"><h3 class="bc-title">基本から始める</h3><p class="bc-text">小さな盤で25の短いレッスン。そのあとは1台で友だちと、またはAIと対局。</p></div>
+          <div class="iphone bc-phone"><img src="../media/s-learn.webp" alt="Moyoの最初のレッスン画面" width="600" height="1304" loading="lazy"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="astory" id="story" aria-labelledby="story-h">
+    <div class="wrap"><div class="fstory">
+      <p class="a-kicker">ストーリー</p>
+      <h2 class="a-title" id="story-h">一生の趣味になった贈り物</h2>
+      <div class="fstory-tx"><p>囲碁を知ったのは、AlphaGoが人間のチャンピオンに勝ったときでした。去年のクリスマス、息子ともっと一緒に過ごせるようにと碁盤と碁石を贈りました。1年で初段になれるだろうと、のんきに考えていたものです。</p><p>ところが私は、一生かけて探求できるゲームに夢中になりました。シンプルなルール、果てしない奥深さ、白と黒の石の美しさ、そして木の盤に響く石音。</p><p>地元の大会でボランティアをしたとき、棋譜を手で書き取り、既存の記録アプリも試しました。iPhoneで自然に使えて、機材が少なく、自分の対局から学べるものがほしかった。そこで何十本もの論文を読み、機械学習を学び、自分で認識エンジンを作りました。</p><p>Moyoは、最初のルールから本物の碁盤での対局、そして打ち手としての成長まで、すべてを一つにしたアプリになりました。このクリスマス、囲碁の楽しさをあなたと分かち合えたらうれしいです。</p><p class="fstory-sign">Moyoの開発者</p></div>
+    </div></div>
+  </section>
+
+  <section class="aprivacy" aria-labelledby="priv-h">
+    <div class="wrap"><div class="priv">
+      <div><p class="a-kicker">プライバシー</p><h2 class="a-title" id="priv-h">対局がiPhoneの外に出ることはありません</h2></div>
+      <ul class="priv-list"><li><i data-lucide="scan-eye"></i><span><b>端末内で認識</b>カメラの映像はiPhoneやiPadの中で処理されます。</span></li><li><i data-lucide="cloud-off"></i><span><b>アップロードなし、アカウントなし</b>動画がどこかへ送られることはありません。広告もトラッキングもなし。</span></li></ul>
+    </div></div>
+  </section>
+
+  <section class="aprice" id="pricing" aria-labelledby="price-h">
+    <div class="wrap">
+      <div class="a-head"><p class="a-kicker">料金</p><h2 class="a-title" id="price-h">無料で始められます。Proはクリスマス価格</h2></div>
+      <div class="plans">
+        <article class="plan"><div class="plan-head"><h3 class="plan-name">無料</h3><p class="plan-price">¥0</p><p class="plan-note">すべての方に</p></div><ul class="plan-list"><li><i data-lucide="check"></i>レッスン、友だちやAIとの対局</li><li><i data-lucide="check"></i>すべての対局をAIで検討</li><li><i data-lucide="check"></i>自分の悪手から作る詰碁</li><li><i data-lucide="check"></i>碁盤の写真とSGF</li><li><i data-lucide="check"></i>各記録の最初の5分</li></ul></article>
+        <article class="plan plan-pro"><div class="plan-head"><h3 class="plan-name">Moyo Pro</h3><p class="plan-price">¥150<span>/月</span></p><p class="plan-note">1月7日までのクリスマス価格、その後は¥300。購読を続けるかぎり、この価格のままです。最初の1週間は無料。</p></div><ul class="plan-list"><li><i data-lucide="check"></i>無料版のすべて</li><li><i data-lucide="check"></i>カメラや動画から対局をまるごと記録</li><li><i data-lucide="check"></i>PDFの電子書籍から詰碁</li><li><i data-lucide="check"></i>詰碁のAIヒント</li><li><i data-lucide="check"></i>Apple Watchで記録を操作</li></ul></article>
+      </div>
+      <div class="aprice-cta"><a class="btn btn-accent btn-lg" href="https://apps.apple.com/app/id6842459028">予約注文</a></div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-h">
+    <div class="wrap faq">
+      <div class="sec-head"><h2 class="a-title" id="faq-h">よくある質問</h2></div>
+      <div class="acc" data-single>
+        <details class="acc-item"><summary><span>始めるのに碁盤は必要ですか？</span></summary><div class="acc-body"><p>いいえ。iPhoneやiPadで覚えて打てます。1台を向かい合わせに置けば二人で対局でき、盤は本物の木目、石は瑪瑙です。本物の碁盤を手に入れたら、Moyoがその対局を記録します。</p></div></details>
+        <details class="acc-item"><summary><span>囲碁をまったく知りません。何から始めればいいですか？</span></summary><div class="acc-body"><p>Moyoを開いて「囲碁ははじめて」を選ぶと、すぐ最初のレッスンが始まります。25の短いレッスンで小さな盤を使ってルールを一つずつ覚え、そのあといちばんやさしいAIと初めての9路盤を打ち、自分の悪手を問題として解き直せます。</p></div></details>
+        <details class="acc-item"><summary><span>囲碁は難しいですか？</span></summary><div class="acc-body"><p>ルールは数分で覚えられます。交互に石を置き、まわりの空いた点（呼吸点）がなくなった石は取られます。Moyoの25の短いレッスンで、最初の一石から一局を打てるところまで進めます。</p></div></details>
+        <details class="acc-item"><summary><span>本物の碁盤で打った対局の棋譜はどうやって取りますか？</span></summary><div class="acc-body"><p>盤全体が映るように碁盤の横の小さな三脚にiPhoneを置き、「記録」をタップして打つだけ。Moyoが一手ずつ認識し、終局すると棋譜を保存します。並べ直したり、AIで検討したり、SGFファイルとして共有したりできます。</p></div></details>
+        <details class="acc-item"><summary><span>棋譜を取ったことがありません。取る価値はありますか？</span></summary><div class="acc-body"><p>あります。棋譜は上達のいちばんの近道です。どこで形勢が変わったか、どの手が大きく損をしたか、何がよかったかがわかります。Moyoなら書き取る必要がないので、盤と相手に集中できます。</p></div></details>
+        <details class="acc-item"><summary><span>どんな三脚が必要ですか？</span></summary><div class="acc-body"><p>iPhoneを碁盤の横の低い位置に固定でき、四隅がすべて画面に入る小さな三脚なら何でも大丈夫です。盤の真上の高いスタンドはいりません。</p></div></details>
+        <details class="acc-item"><summary><span>四隅に印をつけたり、碁盤を固定したりする必要はありますか？</span></summary><div class="acc-body"><p>いいえ。Moyoは碁盤を自動で見つけ、盤が動いたり手が映り込んだりしても記録を続けます。</p></div></details>
+        <details class="acc-item"><summary><span>手持ちの囲碁の本の詰碁を解けますか？</span></summary><div class="acc-body"><p>はい。図がベクター形式で描かれたPDFの電子書籍なら、Moyoが図をすべて盤上で解ける問題にします。紙の本をスキャンしたものには対応していません。ネットのSGF問題集も読み込めます。</p></div></details>
+        <details class="acc-item"><summary><span>インターネットなしで使えますか？</span></summary><div class="acc-body"><p>はい。認識もAIの解析もiPhoneやiPadの中で動きます。AI（約200MB）は最初に使うときに一度だけダウンロードされます。</p></div></details>
+        <details class="acc-item"><summary><span>対応している盤の大きさは？</span></summary><div class="acc-body"><p>9路、13路、19路。日本ルールと中国ルール、置き碁に対応しています。</p></div></details>
+        <details class="acc-item"><summary><span>棋譜を先生に見せられますか？</span></summary><div class="acc-body"><p>はい。どの対局もSGFファイルとして共有できます。SGFはどの囲碁ソフトでも読める標準の棋譜形式で、先生のコメントや変化図もそのまま戻ってきます。</p></div></details>
+        <details class="acc-item"><summary><span>iPadでも使えますか？</span></summary><div class="acc-body"><p>はい。iPhone版のすべての機能が使えます。対局はiCloudで両方に同期されます。</p></div></details>
+        <details class="acc-item"><summary><span>何が無料で、何が有料ですか？</span></summary><div class="acc-body"><p>レッスン、対局、AI検討、悪手から作る詰碁、碁盤の写真、SGF、各記録の最初の5分は無料です。Moyo Proでは、カメラや動画から対局をまるごと記録、PDFの電子書籍からの詰碁、詰碁のAIヒント、Apple Watchでの記録操作が使えて月額¥300、最初の1週間は無料です。クリスマス価格：1月7日までに登録すると月額¥150、購読を続けるかぎりこの価格のままです。</p></div></details>
+        <details class="acc-item"><summary><span>MoyoのAIは何ですか？</span></summary><div class="acc-body"><p>KataGo。オープンソースで最強クラスの囲碁AIの一つです。端末の中で動き、20級から九段まで人間らしく打ち、あなたの対局を検討します。</p></div></details>
+        <details class="acc-item"><summary><span>囲碁とバドゥク、圍棋は同じゲームですか？</span></summary><div class="acc-body"><p>はい。英語ではGo、韓国ではバドゥク（바둑）、中国では圍棋（围棋）と呼ばれます。同じゲーム、同じルールです。</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="afinal" aria-labelledby="final-h">
+    <div class="wrap">
+      <img class="afinal-icon" src="../img/icon-240.png" alt="" width="120" height="120" loading="lazy">
+      <h2 class="afinal-title" id="final-h">一生をかける価値のあるゲームがある</h2>
+      <p class="afinal-tx">囲碁の旅を始めましょう。12月24日App Storeで配信開始。iPhoneとiPadで無料で始められます。</p>
+      <div class="afinal-cta"><a class="store-btn" href="https://apps.apple.com/app/id6842459028"><span class="store-btn-s">予約注文は</span><span class="store-btn-l">App Store</span></a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand"><a class="logo" href="#top"><img src="../img/icon-96.png" alt="" width="28" height="28">Moyo</a><p>囲碁を覚え、本物の碁盤で打ち、一手ごとに学ぶ</p></div>
+      <nav class="foot-cols" aria-label="フッター">
+        <div><b>製品</b><a href="#learn">はじめて</a><a href="#record">記録</a><a href="#review">検討</a><a href="#story">ストーリー</a><a href="#pricing">料金</a></div><div><b>ヘルプ</b><a href="../support/">サポート</a></div><div><b>法的情報</b><a href="../privacy/">プライバシーポリシー</a></div>
+      </nav>
+    </div>
+    <div class="foot-bottom"><div class="foot-meta"><span>© 2026 Moyo</span><span class="foot-langs"><a class="foot-lang" href="../" hreflang="en" lang="en">English</a> <a class="foot-lang" href="../ru/" hreflang="ru" lang="ru">Русский</a> <a class="foot-lang" href="../ja/" hreflang="ja" lang="ja" aria-current="page">日本語</a> <a class="foot-lang" href="../ko/" hreflang="ko" lang="ko">한국어</a> <a class="foot-lang" href="../zh-hant/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></span></div><div class="tseg" role="group" aria-label="テーマ"><button class="tseg-b" role="radio" data-theme-v="light" aria-label="ライト"><i data-lucide="sun"></i></button><button class="tseg-b" role="radio" data-theme-v="dark" aria-label="ダーク"><i data-lucide="moon"></i></button><button class="tseg-b" role="radio" data-theme-v="system" aria-label="自動"><i data-lucide="monitor"></i></button></div></div>
+  </div>
+</footer>
+</body>
+</html>

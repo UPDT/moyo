@@ -1,25 +1,27 @@
-# Builds index.html (EN) and ru/index.html from the texts in en.py and ru.py and one template.
+# Builds the page in every language of LANGS from the texts in <name>.py and one template.
 # Edit the texts, then run: python3 tools/build.py   (the App Store link is APP below).
 import html, json, sys, importlib.util
 from pathlib import Path
 SITE = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent; APP = "https://apps.apple.com/app/id6842459028"; URL = "https://moyo.updt.cc/"
 e = html.escape
+LANGS = [("en", "en", "", "English"), ("ru", "ru", "ru/", "Русский"), ("ja", "ja", "ja/", "日本語"),
+         ("ko", "ko", "ko/", "한국어"), ("zh-hant", "zh-Hant", "zh-hant/", "繁體中文")]  # text file, hreflang, folder, name
 def load(name):
     spec = importlib.util.spec_from_file_location(name, Path(__file__).with_name(name + ".py")); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m.L
 def tseg(L): return (f'<div class="tseg" role="group" aria-label="{L["theme"]}">' + "".join(
     f'<button class="tseg-b" role="radio" data-theme-v="{v}" aria-label="{L[v]}"><i data-lucide="{i}"></i></button>' for v, i in (("light","sun"),("dark","moon"),("system","monitor"))) + '</div>')
 def page(L):
-    b = L["base"]; url = URL + ("" if L["lang"] == "en" else L["lang"] + "/")
+    b = L["base"]; url = URL + next(d for _, h, d, _ in LANGS if h == L["lang"])
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Organization", "@id": URL + "#org", "name": "UPDT d. o. o.", "url": "https://updt.cc/", "email": "moyo@updt.cc", "logo": URL + "img/icon-240.png"},
-        {"@type": "WebSite", "@id": URL + "#site", "url": URL, "name": "Moyo", "inLanguage": ["en", "ru"], "publisher": {"@id": URL + "#org"}},
+        {"@type": "WebSite", "@id": URL + "#site", "url": URL, "name": "Moyo", "inLanguage": [h for _, h, _, _ in LANGS], "publisher": {"@id": URL + "#org"}},
         {"@type": "MobileApplication", "@id": URL + "#app", "name": "Moyo", "alternateName": ["Moyo Go", "Moyo – Go Game: Learn & Record"], "url": url,
          "description": L["app_desc"], "inLanguage": L["lang"], "operatingSystem": "iOS 17 or later, iPadOS, watchOS", "applicationCategory": "GameApplication",
          "applicationSubCategory": "Board game", "genre": ["Board", "Strategy", "Education"], "image": URL + "img/icon-240.png",
          "screenshot": [URL + "media/s-report.webp", URL + "media/s-library.webp", URL + "media/s-learn.webp", URL + "media/book.webp"],
          "featureList": L["features"],
-         "offers": [{"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD"},
-                    {"@type": "Offer", "name": "Moyo Pro", "price": "0.99", "priceCurrency": "USD", "description": L["offer_pro"], "priceValidUntil": "2027-01-07"}],
+         "offers": [{"@type": "Offer", "name": "Free", "price": L.get("price_free", "0"), "priceCurrency": L.get("price_currency", "USD")},
+                    {"@type": "Offer", "name": "Moyo Pro", "price": L.get("price_pro", "0.99"), "priceCurrency": L.get("price_currency", "USD"), "description": L["offer_pro"], "priceValidUntil": "2027-01-07"}],
          "publisher": {"@id": URL + "#org"}},
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in L["faq"]]},
         {"@type": "VideoObject", "name": L["video_name"], "description": L["video_desc"], "thumbnailUrl": URL + "media/moyo-promo.webp",
@@ -60,9 +62,7 @@ def page(L):
 <link rel="icon" type="image/png" sizes="32x32" href="{b}img/favicon-32.png">
 <link rel="apple-touch-icon" href="{b}img/apple-touch-icon.png">
 <link rel="canonical" href="{url}">
-{alt("en", URL)}
-{alt("ru", URL + "ru/")}
-{alt("x-default", URL)}
+{"".join(alt(h, URL + d) + chr(10) for _, h, d, _ in LANGS)}{alt("x-default", URL)}
 <meta property="og:url" content="{url}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{e(L["og_title"])}">
@@ -274,12 +274,13 @@ def page(L):
         <div><b>{e(L["foot_product"])}</b>{"".join(f'<a href="{h}">{e(t)}</a>' for h, t in L["nav"])}</div><div><b>{e(L["foot_help"])}</b><a href="{b}support/">{e(L["foot_support"])}</a></div><div><b>{e(L["foot_legal"])}</b><a href="{b}privacy/">{e(L["foot_privacy"])}</a></div>
       </nav>
     </div>
-    <div class="foot-bottom"><div class="foot-meta"><span>© 2026 Moyo</span><a class="foot-lang" href="{L["other_href"]}" hreflang="{L["other_lang"]}" lang="{L["other_lang"]}">{L["other_name"]}</a></div>{tseg(L)}</div>
+    <div class="foot-bottom"><div class="foot-meta"><span>© 2026 Moyo</span><span class="foot-langs">{" ".join(f'<a class="foot-lang" href="{b}{d}" hreflang="{h}" lang="{h}"' + (' aria-current="page"' if h == L["lang"] else '') + f'>{n}</a>' for _, h, d, n in LANGS)}</span></div>{tseg(L)}</div>
   </div>
 </footer>
 </body>
 </html>
 '''
-for name, out in (("en", "index.html"), ("ru", "ru/index.html")):
+for name, _, folder, _ in LANGS:
     if Path(__file__).with_name(name + ".py").exists():
-        (SITE / out).write_text(page(load(name))); print("wrote", out)
+        out = SITE / folder / "index.html"; out.parent.mkdir(exist_ok=True)
+        out.write_text(page(load(name))); print("wrote", folder + "index.html")
