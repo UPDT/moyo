@@ -29,6 +29,8 @@ def page(L):
     nav = "".join(f'<a class="nav-link" href="{h}">{e(t)}</a>' for h, t in L["nav"])
     facts = "".join(f'<li><i data-lucide="{i}"></i><span><b>{e(t)}</b>{e(s)}</span></li>' for i, t, s in L["facts"])
     def why(items): return "".join(f'<li><i data-lucide="{i}"></i><h3>{e(t)}</h3><p>{e(p)}</p></li>' for i, t, p in items)
+    learn = "".join(f'<li><h3>{e(t)}</h3><p>{e(p)}</p></li>' for t, p in L["learn"])
+    paths = "".join(f'<a class="path" href="{h}"><i data-lucide="{i}"></i><span><b>{e(t)}</b>{e(p)}</span><i class="path-go" data-lucide="chevron-right"></i></a>' for h, i, t, p in L["paths"])
     rec = "".join(f'<li><h3>{e(t)}</h3><p>{e(p)}</p></li>' for t, p in L["rec"])
     chs = "".join(f'''
         <article class="ch" data-ch="{k}">
@@ -127,10 +129,17 @@ def page(L):
     <div class="wrap"><ul class="facts">{facts}</ul></div>
   </section>
 
-  <section class="awhy" id="learn">
+  <section class="apaths" aria-label="{e(L["at_glance"])}">
+    <div class="wrap"><div class="paths">{paths}</div></div>
+  </section>
+
+  <section class="asetup" id="learn">
     <div class="wrap">
-      <div class="a-head"><p class="a-kicker">{e(L["learn_kicker"])}</p><h2 class="a-title">{e(L["learn_title"])}</h2></div>
-      <ul class="why">{why(L["learn"])}</ul>
+      <div class="a-head"><p class="a-kicker">{e(L["learn_kicker"])}</p><h2 class="a-title">{e(L["learn_title"])}</h2><p class="a-lead">{e(L["learn_lead"])}</p></div>
+      <div class="setup setup-learn">
+        <figure class="setup-fig"><img class="ipad-shot" src="{b}media/ipad-together.webp" alt="{e(L["learn_alt"])}" width="820" height="1180" loading="lazy"></figure>
+        <ul class="setup-list">{learn}</ul>
+      </div>
     </div>
   </section>
 
