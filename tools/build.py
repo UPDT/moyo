@@ -29,6 +29,7 @@ def page(L):
     nav = "".join(f'<a class="nav-link" href="{h}">{e(t)}</a>' for h, t in L["nav"])
     facts = "".join(f'<li><i data-lucide="{i}"></i><span><b>{e(t)}</b>{e(s)}</span></li>' for i, t, s in L["facts"])
     def why(items): return "".join(f'<li><i data-lucide="{i}"></i><h3>{e(t)}</h3><p>{e(p)}</p></li>' for i, t, p in items)
+    rules = "".join(f'<li><img src="{b}media/rule-{k + 1}.webp" alt="{e(t)}" width="720" height="720" loading="lazy"><div class="rules-tx"><span class="rules-n">{k + 1}</span><h3>{e(t)}</h3></div><p>{e(p)}</p></li>' for k, (t, p) in enumerate(L["rules"]))
     learn = "".join(f'<li><h3>{e(t)}</h3><p>{e(p)}</p></li>' for t, p in L["learn"])
     paths = "".join(f'<a class="path" href="{h}"><i data-lucide="{i}"></i><span><b>{e(t)}</b>{e(p)}</span><i class="path-go" data-lucide="chevron-right"></i></a>' for h, i, t, p in L["paths"])
     rec = "".join(f'<li><h3>{e(t)}</h3><p>{e(p)}</p></li>' for t, p in L["rec"])
@@ -140,6 +141,14 @@ def page(L):
         <figure class="setup-fig"><img class="ipad-shot" src="{b}media/ipad-together.webp" alt="{e(L["learn_alt"])}" width="820" height="1180" loading="lazy"></figure>
         <ul class="setup-list">{learn}</ul>
       </div>
+    </div>
+  </section>
+
+  <section class="arules" id="rules" aria-labelledby="rules-h">
+    <div class="wrap">
+      <div class="a-head"><p class="a-kicker">{e(L["rules_kicker"])}</p><h2 class="a-title" id="rules-h">{e(L["rules_title"])}</h2><p class="a-lead">{e(L["rules_lead"])}</p></div>
+      <ol class="rules">{rules}</ol>
+      <p class="rules-more">{e(L["rules_more"])} <b>{e(L["rules_cta"])}</b></p>
     </div>
   </section>
 
