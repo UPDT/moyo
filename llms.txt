@@ -1,19 +1,20 @@
 # Moyo
 
-> Moyo is a Go (baduk, weiqi, igo) app for iPhone, iPad and Apple Watch by UPDT d. o. o. Set an iPhone beside a real Go board and Moyo records every move with on-device computer vision; KataGo AI then reviews the game on the device and shows the mistakes. It also teaches Go to beginners and offers daily Go problems. No account, no tracking, works offline.
+> Moyo is a Go (baduk, weiqi, igo) app for iPhone, iPad and Apple Watch by UPDT d. o. o. Set an iPhone beside a real Go board and Moyo records every move with on-device computer vision; KataGo AI then reviews the game on the device and shows the mistakes. It teaches Go to beginners, turns the player's mistakes into problems and imports problems from digital PDF Go books. No account, no tracking, works offline.
 
 ## What it does
 - Records over-the-board Go games from the iPhone camera (9×9, 13×13, 19×19), or from a video or a photo of a position.
 - Reviews games with KataGo, one of the strongest Go programs, running on the device: points lost per move, the biggest mistakes, estimated strength.
 - Explains mistakes in plain words with Apple's on-device model where Apple Intelligence is available.
 - Play an AI trained on human games that plays like a person of your level (20 kyu to 9 dan), or a friend face to face on one iPhone or iPad.
-- 25 interactive lessons for beginners; life-and-death problems with a problem of the day; a joseki explorer.
+- 25 interactive lessons for beginners. Problems made from the player's own mistakes; problems imported from digital PDF Go books (scanned books are not supported) and from SGF collections, with KataGo help.
+- Needs only a small tripod beside the board, not a stand above it; recording continues if the board is shifted or a hand crosses it.
 - SGF import and export; iCloud sync between iPhone and iPad; Apple Watch companion; Live Activity while recording.
 - Battery: the screen dims or goes black while recording, and the networks run on Apple's Neural Engine; a tournament mode removes the AI for events that forbid it.
-- Languages: English, Japanese, Korean, Chinese (Simplified and Traditional), Russian.
+- Languages: the app is in 50 languages; this site is in English and Russian.
 
 ## Price
-Free: play, lessons, AI review, SGF, photos of a board with scoring, 120 problems and the first 5 minutes of each recording. Moyo Pro (whole recordings, all 2,700+ problems, Apple Watch app): $1.99 a month, first week free; Christmas price $0.99 a month for those who subscribe by 7 January 2027, kept while subscribed.
+Free: play, lessons, AI review, problems from your mistakes, SGF, photos of a board with scoring and the first 5 minutes of each recording. Moyo Pro (whole recordings from the camera and video, problems from digital PDF books, AI help with problems, recording control on Apple Watch): $1.99 a month, first week free; Christmas price $0.99 a month for those who subscribe by 7 January 2027, kept while subscribed.
 
 ## Privacy
 No data collected. Recognition and AI run on the device; games sync only through the user's private iCloud.

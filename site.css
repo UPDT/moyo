@@ -93,3 +93,12 @@ ul, ol { padding: 0; list-style: none }
 .film-links { text-align: center; margin-top: var(--sp-4); color: var(--text-muted); font-size: 15px }
 .film-links a { color: inherit; text-decoration: underline }
 @media (max-width: 820px) { .why { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6) } }
+
+/* Новый концепт: подзаголовок секции, история создателя */
+.a-lead { max-width: 640px; margin: var(--sp-4) auto 0; font-size: 19px; line-height: 28px; color: var(--text-muted); text-wrap: balance }
+.astory { padding: var(--sp-16) 0 }
+.fstory { max-width: 720px; margin: 0 auto }
+.fstory-tx { margin-top: var(--sp-8); display: grid; gap: var(--sp-5) }
+.fstory-tx p { font-size: 19px; line-height: 30px; color: var(--text-secondary); text-wrap: pretty }
+.fstory-tx .fstory-sign { font-size: 16px; color: var(--text-muted); font-style: italic }
+@media (max-width: 820px) { .a-lead { font-size: 17px; line-height: 26px } .fstory-tx p { font-size: 17px; line-height: 27px } }

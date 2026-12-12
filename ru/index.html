@@ -8,30 +8,32 @@
 <meta name="theme-color" content="#0a0a0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
-<link rel="preload" href="../fonts/WixMadeforDisplay-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="canonical" href="https://moyo.updt.cc/ru/">
 <link rel="alternate" hreflang="en" href="https://moyo.updt.cc/">
 <link rel="alternate" hreflang="ru" href="https://moyo.updt.cc/ru/">
 <link rel="alternate" hreflang="x-default" href="https://moyo.updt.cc/">
 <meta property="og:url" content="https://moyo.updt.cc/ru/">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="ru_RU">
-<meta property="og:title" content="Moyo: приложение для игры в го (бадук, вэйци) на iPhone и iPad. Запись партий с доски, разбор KataGo">
-<meta property="og:description" content="Moyo записывает партии в го, сыгранные на настоящей доске, камерой iPhone и разбирает их с ИИ KataGo прямо на телефоне. Уроки для начинающих, задачи каждый день, экспорт в SGF. Работает без интернета.">
+<meta property="og:title" content="Moyo: игра на всю жизнь. Учитесь го, играйте на настоящей доске, учитесь на каждом ходе">
+<meta property="og:description" content="Знакомство с го с первого камня. Играйте на настоящей доске, а iPhone на карманном штативе рядом запишет каждый ход. Потом разберите партию с ИИ KataGo и решайте задачи из своих ошибок и из книг по го. iPhone и iPad.">
 <meta property="og:image" content="https://moyo.updt.cc/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
 <meta property="og:site_name" content="Moyo">
 <meta property="og:image:alt" content="Moyo, the Go app">
-<meta name="twitter:title" content="Moyo: приложение для игры в го (бадук, вэйци) на iPhone и iPad. Запись партий с доски, разбор KataGo">
-<meta name="twitter:description" content="Moyo записывает партии в го, сыгранные на настоящей доске, камерой iPhone и разбирает их с ИИ KataGo прямо на телефоне. Уроки для начинающих, задачи каждый день, экспорт в SGF. Работает без интернета.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Moyo: игра на всю жизнь. Учитесь го, играйте на настоящей доске, учитесь на каждом ходе">
+<meta name="twitter:description" content="Знакомство с го с первого камня. Играйте на настоящей доске, а iPhone на карманном штативе рядом запишет каждый ход. Потом разберите партию с ИИ KataGo и решайте задачи из своих ошибок и из книг по го. iPhone и iPad.">
 <meta name="twitter:image" content="https://moyo.updt.cc/img/og.png">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="keywords" content="Go, baduk, weiqi, igo, 囲碁, 바둑, 围棋, Go game, Go app, Go board, kifu, SGF, KataGo, tsumego, Go problems, learn Go">
-<title>Moyo: приложение для игры в го (бадук, вэйци) на iPhone и iPad. Запись партий с доски, разбор KataGo</title>
-<meta name="description" content="Moyo записывает партии в го, сыгранные на настоящей доске, камерой iPhone и разбирает их с ИИ KataGo прямо на телефоне. Уроки для начинающих, задачи каждый день, экспорт в SGF. Работает без интернета.">
-<link rel="stylesheet" href="../tokens/colors.css"><link rel="stylesheet" href="../tokens/accents.css"><link rel="stylesheet" href="../tokens/palettes.css">
+<meta name="keywords" content="го, бадук, вэйци, иго, 囲碁, 바둑, 围棋, научиться играть в го, приложение го, запись партии го, как записать партию в го, кифу, доска го, SGF, KataGo, цумэго, задачи го, книги по го PDF">
+<title>Moyo: учитесь играть в го, играйте на настоящей доске и записывайте каждую партию</title>
+<meta name="description" content="Знакомство с го с первого камня. Играйте на настоящей доске, а iPhone на карманном штативе рядом запишет каждый ход. Потом разберите партию с ИИ KataGo и решайте задачи из своих ошибок и из книг по го. iPhone и iPad.">
+<link rel="preload" href="../fonts/GeneralSans-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/GeneralSans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../tokens/colors.css">
+<link rel="stylesheet" href="../tokens/accents.css">
+<link rel="stylesheet" href="../tokens/palettes.css">
 <link rel="stylesheet" href="../tokens/motion.css">
 <link rel="stylesheet" href="../tokens/type.css">
 <link rel="stylesheet" href="../tokens/space.css">
@@ -56,30 +58,22 @@
 <script src="../js/scrollbar.js" defer></script>
 <script src="../site.js" defer></script>
 <script src="../apple.js" defer></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://moyo.updt.cc/#org", "name": "UPDT d. o. o.", "url": "https://updt.cc/", "email": "moyo@updt.cc", "logo": "https://moyo.updt.cc/img/icon-240.png"}, {"@type": "WebSite", "@id": "https://moyo.updt.cc/#site", "url": "https://moyo.updt.cc/", "name": "Moyo", "inLanguage": ["en", "ru"], "publisher": {"@id": "https://moyo.updt.cc/#org"}}, {"@type": "MobileApplication", "@id": "https://moyo.updt.cc/#app", "name": "Moyo", "alternateName": ["Moyo Go", "Moyo: Play Go on a Real Board"], "url": "https://moyo.updt.cc/ru/", "description": "Приложение для игры в го (бадук, вэйци) на iPhone и iPad. Поставьте iPhone рядом с доской, и Moyo запишет каждый ход, а KataGo разберёт партию и покажет ошибки. 25 уроков для начинающих, игра с ИИ или другом, задачи каждый день, импорт и экспорт SGF. Без регистрации, работает без интернета.", "inLanguage": "ru", "operatingSystem": "iOS 17 or later, iPadOS, watchOS", "applicationCategory": "GameApplication", "applicationSubCategory": "Board game", "genre": ["Board", "Strategy", "Education"], "image": "https://moyo.updt.cc/img/icon-240.png", "screenshot": ["https://moyo.updt.cc/media/s-report.webp", "https://moyo.updt.cc/media/s-library.webp", "https://moyo.updt.cc/media/s-learn.webp"], "featureList": ["Record Go games from a real board with the iPhone camera", "KataGo AI review on the device", "Play the AI or a friend", "25 lessons for beginners", "Daily Go problems", "SGF import and export", "iCloud sync between iPhone and iPad", "Apple Watch companion", "Works offline"], "offers": [{"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Moyo Pro", "price": "0.99", "priceCurrency": "USD", "description": "Monthly subscription, first week free. Christmas price until 7 January 2027, then $1.99 a month; the Christmas price stays while the subscription continues.", "priceValidUntil": "2027-01-07"}], "publisher": {"@id": "https://moyo.updt.cc/#org"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Какой нужен штатив?", "acceptedAnswer": {"@type": "Answer", "text": "Любой небольшой, который держит iPhone низко и сбоку, так чтобы в кадр попала вся доска. Высокая стойка над доской не нужна."}}, {"@type": "Question", "name": "Работает ли без интернета?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Распознавание и разбор идут на самом iPhone или iPad, так что партию можно записать и разобрать хоть в поезде."}}, {"@type": "Question", "name": "Какие размеры доски поддерживаются?", "acceptedAnswer": {"@type": "Answer", "text": "9×9, 13×13 и 19×19."}}, {"@type": "Question", "name": "Можно ли сохранить партию в SGF?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Любая партия отправляется файлом SGF в одно нажатие, например тренеру. Его комментарии и варианты вернутся в запись."}}, {"@type": "Question", "name": "Есть ли версия для iPad?", "acceptedAnswer": {"@type": "Answer", "text": "Да, в ней всё то же, что на iPhone. Партии между ними синхронизируются через iCloud."}}, {"@type": "Question", "name": "Что бесплатно, а что платно?", "acceptedAnswer": {"@type": "Answer", "text": "Бесплатно: игра, уроки, разбор с ИИ, SGF, фото доски, 120 задач и первые пять минут каждой записи. Moyo Pro записывает партии целиком и открывает все 2700+ задач и приложение для Apple Watch за $1,99 в месяц, первая неделя бесплатно. Рождественская цена: оформите до 7 января за $0,99 в месяц, и она сохранится, пока вы подписаны."}}, {"@type": "Question", "name": "Какой ИИ использует Moyo?", "acceptedAnswer": {"@type": "Answer", "text": "KataGo, одну из сильнейших открытых программ для го. Он работает прямо на iPhone или iPad, играет как человек вашего уровня, от 20 кю до 9 дана, и разбирает партии без интернета."}}, {"@type": "Question", "name": "Подойдёт ли Moyo начинающим?", "acceptedAnswer": {"@type": "Answer", "text": "Да. 25 коротких уроков на маленькой доске доведут от первого камня до полной партии, а новая задача каждый день поможет тренироваться."}}, {"@type": "Question", "name": "Го, бадук и вэйци — это одна игра?", "acceptedAnswer": {"@type": "Answer", "text": "Да. В Японии го называют иго, в Корее — бадук, в Китае — вэйци (围棋). Правила те же, а партии сохраняются в SGF, который читают все программы для го."}}]}, {"@type": "VideoObject", "name": "Moyo: приложение для го, которое тренирует ум", "description": "50 секунд о Moyo: игра в го на настоящей доске, запись каждого хода, разбор с KataGo на устройстве, уроки, задачи каждый день и игра вдвоём лицом к лицу. Работает без интернета.", "thumbnailUrl": "https://moyo.updt.cc/media/moyo-promo.webp", "contentUrl": "https://moyo.updt.cc/media/moyo-promo.mp4", "uploadDate": "2026-12-10", "duration": "PT51S", "publisher": {"@id": "https://moyo.updt.cc/#org"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://moyo.updt.cc/#org", "name": "UPDT d. o. o.", "url": "https://updt.cc/", "email": "moyo@updt.cc", "logo": "https://moyo.updt.cc/img/icon-240.png"}, {"@type": "WebSite", "@id": "https://moyo.updt.cc/#site", "url": "https://moyo.updt.cc/", "name": "Moyo", "inLanguage": ["en", "ru"], "publisher": {"@id": "https://moyo.updt.cc/#org"}}, {"@type": "MobileApplication", "@id": "https://moyo.updt.cc/#app", "name": "Moyo", "alternateName": ["Moyo Go", "Moyo – Go Game: Learn & Record"], "url": "https://moyo.updt.cc/ru/", "description": "Приложение для игры в го (бадук, вэйци) на iPhone и iPad: 25 уроков для новичков, игра с другом или ИИ, запись партий на настоящей доске с iPhone на штативе сбоку, разбор KataGo на устройстве, задачи из ваших ошибок и из цифровых PDF-книг. Без аккаунта, работает без интернета.", "inLanguage": "ru", "operatingSystem": "iOS 17 or later, iPadOS, watchOS", "applicationCategory": "GameApplication", "applicationSubCategory": "Board game", "genre": ["Board", "Strategy", "Education"], "image": "https://moyo.updt.cc/img/icon-240.png", "screenshot": ["https://moyo.updt.cc/media/s-report.webp", "https://moyo.updt.cc/media/s-library.webp", "https://moyo.updt.cc/media/s-learn.webp", "https://moyo.updt.cc/media/book.webp"], "featureList": ["25 уроков для новичков", "Игра с другом на одном устройстве или с ИИ", "Запись партий в го с настоящей доски камерой iPhone на штативе сбоку", "Разбор с ИИ KataGo на устройстве", "Задачи из ваших ошибок", "Задачи из цифровых PDF-книг и сборников SGF", "Импорт и экспорт SGF", "Синхронизация iCloud между iPhone и iPad", "Управление записью с Apple Watch", "Работает без интернета"], "offers": [{"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Moyo Pro", "price": "0.99", "priceCurrency": "USD", "description": "Ежемесячная подписка, первая неделя бесплатно. Рождественская цена до 7 января 2027 года, затем $1.99 в месяц; рождественская цена сохраняется, пока подписка активна.", "priceValidUntil": "2027-01-07"}], "publisher": {"@id": "https://moyo.updt.cc/#org"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как записать партию в го, сыгранную на настоящей доске?", "acceptedAnswer": {"@type": "Answer", "text": "Поставьте iPhone на небольшой штатив сбоку от доски так, чтобы вся доска была в кадре, нажмите «Запись» и играйте. Moyo распознаёт каждый ход и сохраняет запись партии (кифу), когда вы закончите. Её можно пересмотреть, разобрать с ИИ или отправить файлом SGF."}}, {"@type": "Question", "name": "Я никогда не записывал свои партии. Стоит ли начинать?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Записанная партия — самый простой способ расти: видно, где она переломилась, какие ходы стоили больше всего очков и что было лучше. С Moyo ничего не нужно записывать вручную, внимание остаётся на доске и сопернике."}}, {"@type": "Question", "name": "Какой штатив нужен?", "acceptedAnswer": {"@type": "Answer", "text": "Любой небольшой штатив, который держит iPhone невысоко и сбоку от доски, чтобы все четыре угла были в кадре. Высокая стойка над доской не нужна."}}, {"@type": "Question", "name": "Нужно ли отмечать углы или не трогать доску?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Moyo сам находит доску и продолжает запись, если доску сдвинули или над ней прошла рука."}}, {"@type": "Question", "name": "Можно ли решать задачи из моих книг по го?", "acceptedAnswer": {"@type": "Answer", "text": "Да, из цифровых PDF-книг, где диаграммы нарисованы векторной графикой: Moyo превращает каждую диаграмму в задачу на доске. Сканы книг не поддерживаются. Ещё можно импортировать сборники задач в SGF из интернета."}}, {"@type": "Question", "name": "Работает ли без интернета?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Распознавание и разбор с ИИ работают на iPhone или iPad. ИИ (около 200 МБ) скачивается один раз при первом использовании."}}, {"@type": "Question", "name": "Какие размеры доски поддерживаются?", "acceptedAnswer": {"@type": "Answer", "text": "9×9, 13×13 и 19×19, японские и китайские правила, партии с форой."}}, {"@type": "Question", "name": "Можно ли показать партию тренеру?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Любую партию можно отправить файлом SGF — стандартной записью, которую читают все программы для го. Комментарии и варианты тренера вернутся внутри записи."}}, {"@type": "Question", "name": "Работает ли на iPad?", "acceptedAnswer": {"@type": "Answer", "text": "Да, со всеми возможностями версии для iPhone. Партии синхронизируются через iCloud."}}, {"@type": "Question", "name": "Что бесплатно, а что платно?", "acceptedAnswer": {"@type": "Answer", "text": "Уроки, игра, разбор с ИИ, задачи из ваших ошибок, фото доски, SGF и первые 5 минут каждой записи — бесплатно. Moyo Pro записывает партии целиком с камеры и видео, добавляет задачи из цифровых PDF-книг, помощь ИИ с задачами и управление записью с Apple Watch за $1.99 в месяц, первая неделя бесплатно. Рождественская цена: оформите до 7 января за $0.99 в месяц, и она сохранится, пока подписка активна."}}, {"@type": "Question", "name": "Какой ИИ использует Moyo?", "acceptedAnswer": {"@type": "Answer", "text": "KataGo — одну из сильнейших открытых программ для го. Он работает на вашем устройстве, играет как человек вашего уровня, от 20 кю до 9 дана, и разбирает ваши партии."}}, {"@type": "Question", "name": "Го — это то же, что бадук и вэйци?", "acceptedAnswer": {"@type": "Answer", "text": "Да. В Японии игру называют иго, в Корее — бадук, в Китае — вэйци (围棋). Одна игра, одни правила."}}]}, {"@type": "VideoObject", "name": "Moyo: игра на всю жизнь", "description": "40 секунд о Moyo: партия на настоящей доске, карманный штатив сбоку, запись каждого хода, разбор KataGo, задачи из ошибок и из цифровой книги по го, уроки и игра вдвоём на одном iPad.", "thumbnailUrl": "https://moyo.updt.cc/media/moyo-promo.webp", "contentUrl": "https://moyo.updt.cc/media/moyo-promo.mp4", "uploadDate": "2026-12-12", "duration": "PT41S", "publisher": {"@id": "https://moyo.updt.cc/#org"}}]}</script>
 </head>
 <body>
 
 <header class="site-header">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Moyo, на главную"><img src="../img/icon-96.png" alt="" width="28" height="28">Moyo</a>
-    <nav class="navmenu" aria-label="Главное меню">
-      <a class="nav-link" href="#how">Как это работает</a>
-      <a class="nav-link" href="#pricing">Цены</a>
-      <a class="nav-link" href="#faq">Вопросы</a>
-    </nav>
-    <div class="nav-end">
-      <div class="nav-guest">
-        <a class="btn btn-accent btn-sm" href="https://apps.apple.com/app/id6842459028">Предзаказ</a>
-      </div>
-    </div>
+    <nav class="navmenu" aria-label="Главное меню"><a class="nav-link" href="#learn">Учиться</a><a class="nav-link" href="#record">Запись</a><a class="nav-link" href="#review">Разбор</a><a class="nav-link" href="#story">История</a><a class="nav-link" href="#pricing">Цены</a></nav>
+    <div class="nav-end"><div class="nav-guest"><a class="btn btn-accent btn-sm" href="https://apps.apple.com/app/id6842459028">Предзаказ</a></div></div>
     <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
   </div>
 </header>
 <div class="mnav" id="mnav" data-modal-layer role="dialog" aria-modal="true" aria-label="Навигация"><div class="mnav-in">
   <nav class="mnav-list" id="mnav-list"></nav>
   <div class="mnav-actions">
-    <div class="m-guest"><a class="btn btn-accent" href="https://apps.apple.com/app/id6842459028">Оформить предзаказ</a></div>
+    <div class="m-guest"><a class="btn btn-accent" href="https://apps.apple.com/app/id6842459028">Предзаказ</a></div>
     <div class="mtheme"><span>Тема</span><div class="tseg" role="group" aria-label="Тема"><button class="tseg-b" role="radio" data-theme-v="light" aria-label="Светлая"><i data-lucide="sun"></i></button><button class="tseg-b" role="radio" data-theme-v="dark" aria-label="Тёмная"><i data-lucide="moon"></i></button><button class="tseg-b" role="radio" data-theme-v="system" aria-label="Как в системе"><i data-lucide="monitor"></i></button></div></div>
   </div>
 </div></div>
@@ -87,11 +81,11 @@
 <main id="top">
   <section class="ahero">
     <div class="wrap">
-      <h1 class="ahero-title">Древняя игра, которая тренирует ум</h1>
-      <p class="ahero-lead">Научитесь играть в го за несколько минут, играйте с другом лицом к лицу или с сильным ИИ и записывайте партии с настоящей доски. Интернет не нужен</p>
+      <h1 class="ahero-title">Игра на всю жизнь</h1>
+      <p class="ahero-lead">Познакомьтесь с го с первого камня. Играйте так, как в неё играют веками: за настоящей доской, с другом напротив. Moyo тихо запишет каждый ход, а потом поможет учиться на своих ошибках с ИИ.</p>
       <div class="ahero-cta">
-        <a class="btn btn-accent btn-lg" href="https://apps.apple.com/app/id6842459028">Оформить предзаказ</a>
-        <a class="alink" href="#how">Как это работает<i data-lucide="chevron-right"></i></a>
+        <a class="btn btn-accent btn-lg" href="https://apps.apple.com/app/id6842459028">Предзаказ</a>
+        <a class="alink" href="#film">Смотреть ролик<i data-lucide="chevron-right"></i></a>
       </div>
       <div class="ahero-stage">
         <div class="stage-photo">
@@ -105,99 +99,65 @@
   </section>
 
   <section class="afacts" aria-label="Коротко">
+    <div class="wrap"><ul class="facts"><li><i data-lucide="gift"></i><span><b>Бесплатный старт</b>Уроки, игра и разбор с ИИ</span></li><li><i data-lucide="tent"></i><span><b>Карманный штатив</b>Сбоку от доски, а не над ней</span></li><li><i data-lucide="cpu"></i><span><b>ИИ на устройстве</b>Без аккаунта, без интернета</span></li><li><i data-lucide="users"></i><span><b>Лицом к лицу</b>Настоящая доска или один iPad</span></li></ul></div>
+  </section>
+
+  <section class="awhy" id="learn">
     <div class="wrap">
-      <ul class="facts">
-        <li><i data-lucide="gift"></i><span><b>Бесплатно</b>Уроки, игра и разбор с ИИ</span></li>
-        <li><i data-lucide="plane"></i><span><b>В самолёте</b>Всё работает на устройстве</span></li>
-        <li><i data-lucide="users"></i><span><b>Лицом к лицу</b>Двое игроков, один iPad или iPhone</span></li>
-        <li><i data-lucide="brain"></i><span><b>Тренирует ум</b>Планирование, внимание, терпение</span></li>
-      </ul>
+      <div class="a-head"><p class="a-kicker">Знакомство</p><h2 class="a-title">Простые правила. Бесконечная глубина.</h2></div>
+      <ul class="why"><li><i data-lucide="sprout"></i><h3>Научиться за минуты</h3><p>25 коротких уроков ведут от первого камня до целой партии: захват, связь, территория. Бесплатно.</p></li><li><i data-lucide="users"></i><h3>Играть вместе</h3><p>Положите iPad или iPhone между собой и играйте с другом, партнёром или детьми. Без аккаунтов и ожидания.</p></li><li><i data-lucide="bot"></i><h3>Соперник вашего уровня</h3><p>ИИ, обученный на партиях людей, играет как человек вашей силы, от 20 кю до 9 дана, даже в авиарежиме.</p></li></ul>
     </div>
   </section>
 
-  <section class="awhy" id="why">
+  <section class="awhy" id="live">
     <div class="wrap">
-      <div class="a-head">
-        <p class="a-kicker">Почему го</p>
-        <h2 class="a-title">Замените десять минут ленты игрой, которая заставляет думать</h2>
-      </div>
-      <ul class="why">
-          <li><i data-lucide="brain"></i><h3>Тренировка для ума</h3><p>Каждый ход учит планировать, читать борьбу и видеть всю доску. Никакой удачи, рекламы и бесконечного листания.</p></li>
-          <li><i data-lucide="sprout"></i><h3>Просто научиться, хватит на всю жизнь</h3><p>Два цвета и одно правило взятия. 25 коротких уроков доведут до полной партии, а задача каждый день поможет расти.</p></li>
-          <li><i data-lucide="landmark"></i><h3>2500 лет истории</h3><p>В го играют миллионы в Японии, Корее и Китае. Это последняя классическая игра, которую освоили компьютеры.</p></li>
-      </ul>
+      <div class="a-head"><p class="a-kicker">Почему настоящая доска</p><h2 class="a-title">Живую партию ничем не заменить</h2></div>
+      <ul class="why"><li><i data-lucide="hand"></i><h3>Камни и дерево</h3><p>Тяжесть камня в пальцах, стук о доску, партия, которую видно с другого конца комнаты.</p></li><li><i data-lucide="message-circle"></i><h3>Человек напротив</h3><p>Взгляд, улыбка, разговор после последнего хода. Уже 2500 лет го — повод провести время вместе.</p></li><li><i data-lucide="smartphone"></i><h3>Телефон не мешает</h3><p>Между игроками нет экрана. Телефон стоит сбоку, гасит экран и просто следит за партией.</p></li></ul>
     </div>
   </section>
 
-  <section class="awhy" id="anywhere">
+  <section class="asetup" id="record">
     <div class="wrap">
-      <div class="a-head">
-        <p class="a-kicker">Играйте где угодно</p>
-        <h2 class="a-title">Живой соперник напротив, даже на высоте 10 000 метров</h2>
-      </div>
-      <ul class="why">
-          <li><i data-lucide="users"></i><h3>Двое, одно устройство</h3><p>Положите iPad или iPhone между собой и играйте с другом, партнёром или детьми. Без регистрации и ожидания.</p></li>
-          <li><i data-lucide="plane"></i><h3>Работает в авиарежиме</h3><p>Играйте с ИИ, разбирайте партии и решайте задачи в самолёте, поезде или в горах. Связь не нужна.</p></li>
-          <li><i data-lucide="bot"></i><h3>Учитель в кармане</h3><p>KataGo обучен на партиях людей и играет как человек вашего уровня, от 20 кю до 9 дана, показывает, где решилась партия, и превращает ошибки в задачи.</p></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="afilm" id="film">
-    <div class="wrap">
-      <div class="a-head">
-        <p class="a-kicker">Видео</p>
-        <h2 class="a-title">Moyo за 50 секунд</h2>
-      </div>
-      <div class="film"><video src="../media/moyo-promo.mp4" poster="../media/moyo-promo.webp" controls playsinline preload="none" aria-label="Видео о Moyo: игра в го на настоящей доске, разбор с ИИ, уроки, задачи и игра вдвоём"></video></div>
-      <p class="film-links">Вертикальная версия для телефона: <a href="../media/moyo-promo-vertical.mp4">смотреть</a></p>
-    </div>
-  </section>
-
-  <section class="asetup" id="setup">
-    <div class="wrap">
-      <div class="a-head">
-        <p class="a-kicker">Установка</p>
-        <h2 class="a-title">Как поставить iPhone</h2>
-      </div>
+      <div class="a-head"><p class="a-kicker">Запись</p><h2 class="a-title">Меньше оборудования. Больше го.</h2><p class="a-lead">Другим приложениям для записи нужна высокая стойка над доской. Moyo хватает карманного штатива сбоку, поэтому его легко взять в клуб, кафе или на турнир.</p></div>
       <div class="setup">
         <figure class="setup-fig">
           <div class="vf">
-            <img src="../media/view.jpg" alt="Партия в го сбоку от доски, рука игрока тянется через доску" width="1280" height="720" loading="lazy">
+            <img src="../media/view.jpg" alt="Партия в го сбоку от доски, игрок тянется через неё" width="1280" height="720" loading="lazy">
             <span class="vf-c vf-tl"></span><span class="vf-c vf-tr"></span><span class="vf-c vf-bl"></span><span class="vf-c vf-br"></span>
           </div>
-          <figcaption class="setup-cap">С такого места Moyo видит все ходы</figcaption>
+          <figcaption class="setup-cap">Сбоку от доски Moyo уже видит каждый ход</figcaption>
         </figure>
-        <ul class="setup-list">
-          <li><h3>Маленький штатив</h3><p>Его хватает, чтобы в&nbsp;кадр попала вся доска. Он помещается в&nbsp;карман, так что берите его с&nbsp;собой в&nbsp;клуб.</p></li>
-          <li><h3>Сбоку от доски</h3><p>Сверхширокоугольная камера снимает доску целиком со&nbsp;стороны, и&nbsp;между игроками ничего не&nbsp;стоит.</p></li>
-          <li><h3>Играйте как обычно</h3><p>Сдвигайте доску, играйте блиц, тянитесь через неё за&nbsp;камнями. Руки в&nbsp;кадре запись не&nbsp;испортят.</p></li>
-          <li><h3>Хватит на весь турнир</h3><p>Во время записи экран гаснет или притушен, а компактные нейросети работают на Neural Engine: батарея расходуется бережно, интернет не нужен. Турнирный режим убирает ИИ для соревнований, где он запрещён.</p></li>
-        </ul>
+        <ul class="setup-list"><li><h3>Помещается в кармане</h3><p>Небольшой штатив с MagSafe или прищепкой рядом с доской — и всё.</p></li><li><h3>Сбоку, а не сверху</h3><p>Сверхширокоугольная камера видит всю доску сбоку. Между игроками ничего нет.</p></li><li><h3>Играйте как привыкли</h3><p>Сдвигайте доску, играйте быстро, тянитесь через неё. Руки в кадре не портят запись, углы отмечать не нужно.</p></li><li><h3>Хватит на турнирный день</h3><p>Пока Moyo записывает, экран тускнеет или гаснет, а нейросети работают на Neural Engine: бережно к батарее и без интернета.</p></li></ul>
       </div>
     </div>
   </section>
 
-  <section class="chapters" id="how">
+  <section class="chapters" id="review">
     <div class="wrap ch-grid">
       <div class="ch-list">
         <article class="ch" data-ch="0">
           <p class="ch-kicker">Запись</p>
-          <h2 class="ch-title">Ходы записываются, пока вы играете</h2>
-          <p class="ch-text">Включите запись и&nbsp;играйте: до&nbsp;конца партии телефон трогать не&nbsp;нужно. Когда партия закончится, листайте её ход за&nbsp;ходом.</p>
+          <h2 class="ch-title">Каждый ход записан, пока вы играете</h2>
+          <p class="ch-text">Включите запись, положите телефон и забудьте о нём. Когда партия закончится, её можно пересмотреть ход за ходом.</p>
           <div class="iphone ch-phone" aria-hidden="true"><video data-src="../media/replay.mp4" poster="../media/replay.webp" muted loop playsinline preload="none"></video></div>
         </article>
         <article class="ch" data-ch="1">
           <p class="ch-kicker">Разбор</p>
-          <h2 class="ch-title">Где партия пошла не&nbsp;так</h2>
-          <p class="ch-text">KataGo работает на&nbsp;iPhone без интернета. У&nbsp;каждой ошибки видно, сколько очков она стоила и&nbsp;какой ход был лучше. А&nbsp;если у&nbsp;вас есть тренер, отправьте ему партию одним нажатием: его комментарии появятся в&nbsp;записи.</p>
+          <h2 class="ch-title">Учитесь на каждом ходе</h2>
+          <p class="ch-text">KataGo работает на iPhone без интернета. У каждой ошибки видно, сколько очков она стоила и какой ход был лучше. Или отправьте партию тренеру одним касанием.</p>
           <div class="iphone ch-phone" aria-hidden="true"><video data-src="../media/mistakes.mp4" poster="../media/mistakes.webp" muted loop playsinline preload="none"></video></div>
         </article>
         <article class="ch" data-ch="2">
           <p class="ch-kicker">Тренировка</p>
-          <h2 class="ch-title">Из ваших ошибок получаются задачи</h2>
-          <p class="ch-text">После каждой партии Moyo делает задачи из&nbsp;ходов, где вы ошиблись. Вы решаете те&nbsp;позиции, в&nbsp;которых сами теряли очки.</p>
+          <h2 class="ch-title">Ваши ошибки становятся задачами</h2>
+          <p class="ch-text">После партии Moyo превращает неудачные ходы в задачи, и вы тренируете именно те позиции, что стоили вам очков.</p>
           <div class="iphone ch-phone" aria-hidden="true"><video data-src="../media/solve.mp4" poster="../media/solve.webp" muted loop playsinline preload="none"></video></div>
+        </article>
+        <article class="ch" data-ch="3">
+          <p class="ch-kicker">Книги</p>
+          <h2 class="ch-title">Решайте задачи из своих книг</h2>
+          <p class="ch-text">Импортируйте цифровую книгу по го в PDF или сборник SGF из интернета: каждая диаграмма станет задачей, которую можно решить на доске. Не получается? ИИ найдёт ответ.</p>
+          <div class="iphone ch-phone" aria-hidden="true"><video data-src="../media/book.mp4" poster="../media/book.webp" muted loop playsinline preload="none"></video></div>
         </article>
       </div>
       <div class="ch-stick" aria-hidden="true">
@@ -205,106 +165,90 @@
           <video data-src="../media/replay.mp4" poster="../media/replay.webp" muted loop playsinline preload="none" class="on"></video>
           <video data-src="../media/mistakes.mp4" poster="../media/mistakes.webp" muted loop playsinline preload="none"></video>
           <video data-src="../media/solve.mp4" poster="../media/solve.webp" muted loop playsinline preload="none"></video>
+          <video data-src="../media/book.mp4" poster="../media/book.webp" muted loop playsinline preload="none"></video>
         </div>
       </div>
     </div>
   </section>
 
+  <section class="afilm" id="film">
+    <div class="wrap">
+      <div class="a-head"><p class="a-kicker">Ролик</p><h2 class="a-title">Moyo за 40 секунд</h2></div>
+      <div class="film"><video src="../media/moyo-promo.mp4" poster="../media/moyo-promo.webp" controls playsinline preload="none" aria-label="Ролик о Moyo: партия на настоящей доске, карманный штатив, разбор с ИИ, задачи из ошибок и из книг, уроки и игра вдвоём"></video></div>
+      <p class="film-links">Вертикальная версия для телефона: <a href="../media/moyo-promo-vertical.mp4">смотреть</a></p>
+    </div>
+  </section>
+
   <section class="afeat" id="features">
     <div class="wrap">
-      <div class="a-head">
-        <p class="a-kicker">И ещё</p>
-        <h2 class="a-title">Что есть в приложении</h2>
-      </div>
+      <div class="a-head"><p class="a-kicker">И ещё</p><h2 class="a-title">Всё вокруг партии</h2></div>
       <div class="bento">
         <article class="bc bc-report">
-          <div class="bc-tx"><h3 class="bc-title">Отчёт о&nbsp;партии</h3><p class="bc-text">Примерная сила обоих игроков, сколько очков стоил каждый ход и&nbsp;какие ходы обошлись дороже всего.</p></div>
+          <div class="bc-tx"><h3 class="bc-title">Отчёт о каждой партии</h3><p class="bc-text">Оценка силы, потери очков по ходам и самые дорогие ошибки обоих игроков.</p></div>
           <div class="iphone bc-phone"><img src="../media/s-report.webp" alt="Экран отчёта о партии в Moyo" width="600" height="1304" loading="lazy"></div>
         </article>
         <article class="bc bc-lang">
           <p class="bc-big">50</p>
-          <div class="bc-tx"><h3 class="bc-title">языков</h3><p class="bc-text">Русский тоже есть</p></div>
+          <div class="bc-tx"><h3 class="bc-title">языков</h3><p class="bc-text">Всё приложение — на вашем.</p></div>
         </article>
         <article class="bc bc-import">
-          <div class="bc-tx"><h3 class="bc-title">Импорт партий</h3><p class="bc-text">Все партии в&nbsp;одном месте, и&nbsp;те, что вы сыграли до&nbsp;Moyo.</p></div>
+          <div class="bc-tx"><h3 class="bc-title">Импорт любых партий</h3><p class="bc-text">Все партии в одном месте, включая сыгранные до Moyo.</p></div>
           <p class="bc-words"><span>Видео</span> <span>Фото</span> <span class="hl">SGF</span> <span>Ссылка</span> <span>Буфер</span></p>
         </article>
         <article class="bc bc-library">
-          <div class="bc-tx"><h3 class="bc-title">Все партии в&nbsp;iCloud</h3><p class="bc-text">Одни и&nbsp;те&nbsp;же на&nbsp;iPhone и&nbsp;iPad. Удалённую по&nbsp;ошибке партию можно вернуть в&nbsp;течение 30&nbsp;дней.</p></div>
+          <div class="bc-tx"><h3 class="bc-title">Все партии в iCloud</h3><p class="bc-text">Синхронизация между iPhone и iPad. Удалили по ошибке — есть 30 дней, чтобы вернуть.</p></div>
           <div class="iphone bc-phone"><img src="../media/s-library.webp" alt="Экран библиотеки партий в Moyo" width="600" height="1304" loading="lazy"></div>
         </article>
         <article class="bc bc-learn">
-          <div class="bc-tx"><h3 class="bc-title">Уроки для новичков</h3><p class="bc-text">25 коротких уроков на&nbsp;доске 5×5. Потом играйте с&nbsp;другом на&nbsp;одном телефоне или с&nbsp;ИИ.</p></div>
-          <div class="iphone bc-phone"><img src="../media/s-learn.webp" alt="Первый урок в Moyo" width="600" height="1304" loading="lazy"></div>
+          <div class="bc-tx"><h3 class="bc-title">Начните с основ</h3><p class="bc-text">25 коротких уроков на маленькой доске. Потом игра с другом на одном устройстве или с ИИ.</p></div>
+          <div class="iphone bc-phone"><img src="../media/s-learn.webp" alt="Экран первого урока в Moyo" width="600" height="1304" loading="lazy"></div>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="aprivacy" aria-labelledby="priv-h">
-    <div class="wrap"><div class="priv">
-      <div>
-        <p class="a-kicker">Приватность</p>
-        <h2 class="a-title" id="priv-h">Видео с&nbsp;камеры не&nbsp;покидает телефон</h2>
-      </div>
-      <ul class="priv-list">
-        <li><i data-lucide="scan-eye"></i><span><b>Распознаёт сам iPhone</b>Изображение с&nbsp;камеры обрабатывается на&nbsp;телефоне или iPad.</span></li>
-        <li><i data-lucide="cloud-off"></i><span><b>Без серверов</b>Разбор тоже идёт на&nbsp;устройстве, KataGo работает без интернета.</span></li>
-      </ul>
+  <section class="astory" id="story" aria-labelledby="story-h">
+    <div class="wrap"><div class="fstory">
+      <p class="a-kicker">Наша история</p>
+      <h2 class="a-title" id="story-h">Подарок, ставший игрой на всю жизнь</h2>
+      <div class="fstory-tx"><p>Впервые я услышал о го, когда AlphaGo обыграл чемпиона-человека. Прошлым Рождеством я подарил сыну набор для го, чтобы мы больше времени проводили вместе. Наивно думал, что за год дойду до первого дана.</p><p>Вместо этого я влюбился в игру, которую можно открывать всю жизнь: простые правила, бесконечная глубина, красота чёрных и белых камней и их стук о дерево.</p><p>Волонтёром на местном турнире я записывал партии вручную, потом попробовал существующие приложения для записи. Хотелось, чтобы это было естественно на iPhone, требовало меньше оборудования и помогало учиться на своих партиях. Я прочитал десятки научных статей, освоил машинное обучение и сделал собственный движок распознавания.</p><p>Moyo вырос в одно приложение для всего пути: от первых правил до партий на настоящей доске и роста как игрока. Этим Рождеством я хочу поделиться радостью го с вами.</p><p class="fstory-sign">Автор Moyo</p></div>
     </div></div>
   </section>
 
+  <section class="aprivacy" aria-labelledby="priv-h">
+    <div class="wrap"><div class="priv">
+      <div><p class="a-kicker">Приватность</p><h2 class="a-title" id="priv-h">Ваши партии не покидают iPhone</h2></div>
+      <ul class="priv-list"><li><i data-lucide="scan-eye"></i><span><b>Распознавание на устройстве</b>Видео с камеры обрабатывается на iPhone или iPad.</span></li><li><i data-lucide="cloud-off"></i><span><b>Без загрузок и аккаунта</b>Видео никуда не отправляется. Ни рекламы, ни слежки.</span></li></ul>
+    </div></div>
+  </section>
 
   <section class="aprice" id="pricing" aria-labelledby="price-h">
     <div class="wrap">
-      <div class="a-head">
-        <p class="a-kicker">Цены</p>
-        <h2 class="a-title" id="price-h">Начать можно бесплатно. Рождественская цена на&nbsp;Pro</h2>
-      </div>
+      <div class="a-head"><p class="a-kicker">Цены</p><h2 class="a-title" id="price-h">Бесплатный старт. Рождественская цена на Pro</h2></div>
       <div class="plans">
-        <article class="plan">
-          <div class="plan-head"><h3 class="plan-name">Бесплатно</h3>
-          <p class="plan-price">$0</p>
-          <p class="plan-note">Без подписки</p></div>
-          <ul class="plan-list">
-            <li><i data-lucide="check"></i>Разбор каждой партии</li>
-            <li><i data-lucide="check"></i>Игра с&nbsp;другом или с&nbsp;ИИ</li>
-            <li><i data-lucide="check"></i>Уроки, 120 задач, SGF</li>
-            <li><i data-lucide="check"></i>Фото доски с&nbsp;подсчётом очков</li>
-            <li><i data-lucide="check"></i>Первые 5 минут каждой записи</li>
-          </ul>
-        </article>
-        <article class="plan plan-pro">
-          <div class="plan-head"><h3 class="plan-name">Moyo Pro</h3>
-          <p class="plan-price">$0,99<span>/мес</span></p>
-          <p class="plan-note">Рождественская цена до&nbsp;7 января, затем $1,99. Сохраняется, пока вы подписаны. Неделя бесплатно.</p></div>
-          <ul class="plan-list">
-            <li><i data-lucide="check"></i>Всё из бесплатного</li>
-            <li><i data-lucide="check"></i>Партии целиком с&nbsp;камеры или из&nbsp;видео</li>
-            <li><i data-lucide="check"></i>Все 2700+ задач</li>
-            <li><i data-lucide="check"></i>Приложение для Apple Watch</li>
-          </ul>
-        </article>
+        <article class="plan"><div class="plan-head"><h3 class="plan-name">Бесплатно</h3><p class="plan-price">$0</p><p class="plan-note">Для всех</p></div><ul class="plan-list"><li><i data-lucide="check"></i>Уроки и игра с другом или ИИ</li><li><i data-lucide="check"></i>Разбор каждой партии с ИИ</li><li><i data-lucide="check"></i>Задачи из ваших ошибок</li><li><i data-lucide="check"></i>Фото доски и SGF</li><li><i data-lucide="check"></i>Первые 5 минут каждой записи</li></ul></article>
+        <article class="plan plan-pro"><div class="plan-head"><h3 class="plan-name">Moyo Pro</h3><p class="plan-price">$0.99<span>/мес</span></p><p class="plan-note">Рождественская цена до 7 января, затем $1.99. Сохраняется, пока подписка активна. Первая неделя бесплатно.</p></div><ul class="plan-list"><li><i data-lucide="check"></i>Всё из бесплатной версии</li><li><i data-lucide="check"></i>Партии целиком с камеры и видео</li><li><i data-lucide="check"></i>Задачи из цифровых PDF-книг</li><li><i data-lucide="check"></i>Помощь ИИ с задачами</li><li><i data-lucide="check"></i>Управление записью с Apple Watch</li></ul></article>
       </div>
-      <div class="aprice-cta"><a class="btn btn-accent btn-lg" href="https://apps.apple.com/app/id6842459028">Оформить предзаказ</a></div>
+      <div class="aprice-cta"><a class="btn btn-accent btn-lg" href="https://apps.apple.com/app/id6842459028">Предзаказ</a></div>
     </div>
   </section>
 
   <section id="faq" aria-labelledby="faq-h">
     <div class="wrap faq">
-      <div class="sec-head">
-        <h2 class="a-title" id="faq-h">Вопросы</h2>
-      </div>
+      <div class="sec-head"><h2 class="a-title" id="faq-h">Вопросы</h2></div>
       <div class="acc" data-single>
-        <details class="acc-item"><summary><span>Какой нужен штатив?</span></summary><div class="acc-body"><p>Любой небольшой, который держит iPhone низко и&nbsp;сбоку, так чтобы в&nbsp;кадр попала вся доска. Высокая стойка над доской не&nbsp;нужна.</p></div></details>
-        <details class="acc-item"><summary><span>Работает ли без интернета?</span></summary><div class="acc-body"><p>Да. Распознавание и&nbsp;разбор идут на&nbsp;самом iPhone или iPad, так что партию можно записать и&nbsp;разобрать хоть в&nbsp;поезде.</p></div></details>
-        <details class="acc-item"><summary><span>Какие размеры доски поддерживаются?</span></summary><div class="acc-body"><p>9×9, 13×13 и&nbsp;19×19.</p></div></details>
-        <details class="acc-item"><summary><span>Можно ли сохранить партию в&nbsp;SGF?</span></summary><div class="acc-body"><p>Да. Любая партия отправляется файлом SGF в&nbsp;одно нажатие, например тренеру. Его комментарии и&nbsp;варианты вернутся в&nbsp;запись.</p></div></details>
-        <details class="acc-item"><summary><span>Есть ли версия для iPad?</span></summary><div class="acc-body"><p>Да, в&nbsp;ней всё то&nbsp;же, что на&nbsp;iPhone. Партии между ними синхронизируются через iCloud.</p></div></details>
-        <details class="acc-item"><summary><span>Что бесплатно, а&nbsp;что платно?</span></summary><div class="acc-body"><p>Бесплатно: игра, уроки, разбор с ИИ, SGF, фото доски, 120 задач и&nbsp;первые пять минут каждой записи. Moyo Pro записывает партии целиком и&nbsp;открывает все 2700+ задач и&nbsp;приложение для Apple Watch за $1,99 в месяц, первая неделя бесплатно. Рождественская цена: оформите до 7 января за $0,99 в месяц, и&nbsp;она сохранится, пока вы подписаны.</p></div></details>
-        <details class="acc-item"><summary><span>Какой ИИ использует Moyo?</span></summary><div class="acc-body"><p>KataGo, одну из сильнейших открытых программ для го. Он работает прямо на iPhone или iPad, играет как человек вашего уровня, от 20 кю до 9 дана, и разбирает партии без интернета.</p></div></details>
-        <details class="acc-item"><summary><span>Подойдёт ли Moyo начинающим?</span></summary><div class="acc-body"><p>Да. 25 коротких уроков на маленькой доске доведут от первого камня до полной партии, а новая задача каждый день поможет тренироваться.</p></div></details>
-        <details class="acc-item"><summary><span>Го, бадук и вэйци — это одна игра?</span></summary><div class="acc-body"><p>Да. В Японии го называют иго, в Корее — бадук, в Китае — вэйци (围棋). Правила те же, а партии сохраняются в SGF, который читают все программы для го.</p></div></details>
+        <details class="acc-item"><summary><span>Как записать партию в го, сыгранную на настоящей доске?</span></summary><div class="acc-body"><p>Поставьте iPhone на небольшой штатив сбоку от доски так, чтобы вся доска была в кадре, нажмите «Запись» и играйте. Moyo распознаёт каждый ход и сохраняет запись партии (кифу), когда вы закончите. Её можно пересмотреть, разобрать с ИИ или отправить файлом SGF.</p></div></details>
+        <details class="acc-item"><summary><span>Я никогда не записывал свои партии. Стоит ли начинать?</span></summary><div class="acc-body"><p>Да. Записанная партия — самый простой способ расти: видно, где она переломилась, какие ходы стоили больше всего очков и что было лучше. С Moyo ничего не нужно записывать вручную, внимание остаётся на доске и сопернике.</p></div></details>
+        <details class="acc-item"><summary><span>Какой штатив нужен?</span></summary><div class="acc-body"><p>Любой небольшой штатив, который держит iPhone невысоко и сбоку от доски, чтобы все четыре угла были в кадре. Высокая стойка над доской не нужна.</p></div></details>
+        <details class="acc-item"><summary><span>Нужно ли отмечать углы или не трогать доску?</span></summary><div class="acc-body"><p>Нет. Moyo сам находит доску и продолжает запись, если доску сдвинули или над ней прошла рука.</p></div></details>
+        <details class="acc-item"><summary><span>Можно ли решать задачи из моих книг по го?</span></summary><div class="acc-body"><p>Да, из цифровых PDF-книг, где диаграммы нарисованы векторной графикой: Moyo превращает каждую диаграмму в задачу на доске. Сканы книг не поддерживаются. Ещё можно импортировать сборники задач в SGF из интернета.</p></div></details>
+        <details class="acc-item"><summary><span>Работает ли без интернета?</span></summary><div class="acc-body"><p>Да. Распознавание и разбор с ИИ работают на iPhone или iPad. ИИ (около 200 МБ) скачивается один раз при первом использовании.</p></div></details>
+        <details class="acc-item"><summary><span>Какие размеры доски поддерживаются?</span></summary><div class="acc-body"><p>9×9, 13×13 и 19×19, японские и китайские правила, партии с форой.</p></div></details>
+        <details class="acc-item"><summary><span>Можно ли показать партию тренеру?</span></summary><div class="acc-body"><p>Да. Любую партию можно отправить файлом SGF — стандартной записью, которую читают все программы для го. Комментарии и варианты тренера вернутся внутри записи.</p></div></details>
+        <details class="acc-item"><summary><span>Работает ли на iPad?</span></summary><div class="acc-body"><p>Да, со всеми возможностями версии для iPhone. Партии синхронизируются через iCloud.</p></div></details>
+        <details class="acc-item"><summary><span>Что бесплатно, а что платно?</span></summary><div class="acc-body"><p>Уроки, игра, разбор с ИИ, задачи из ваших ошибок, фото доски, SGF и первые 5 минут каждой записи — бесплатно. Moyo Pro записывает партии целиком с камеры и видео, добавляет задачи из цифровых PDF-книг, помощь ИИ с задачами и управление записью с Apple Watch за $1.99 в месяц, первая неделя бесплатно. Рождественская цена: оформите до 7 января за $0.99 в месяц, и она сохранится, пока подписка активна.</p></div></details>
+        <details class="acc-item"><summary><span>Какой ИИ использует Moyo?</span></summary><div class="acc-body"><p>KataGo — одну из сильнейших открытых программ для го. Он работает на вашем устройстве, играет как человек вашего уровня, от 20 кю до 9 дана, и разбирает ваши партии.</p></div></details>
+        <details class="acc-item"><summary><span>Го — это то же, что бадук и вэйци?</span></summary><div class="acc-body"><p>Да. В Японии игру называют иго, в Корее — бадук, в Китае — вэйци (围棋). Одна игра, одни правила.</p></div></details>
       </div>
     </div>
   </section>
@@ -312,8 +256,8 @@
   <section class="afinal" aria-labelledby="final-h">
     <div class="wrap">
       <img class="afinal-icon" src="../img/icon-240.png" alt="" width="120" height="120" loading="lazy">
-      <h2 class="afinal-title" id="final-h">Запишите следующую партию с&nbsp;Moyo</h2>
-      <p class="afinal-tx">Выходит в&nbsp;App Store 24&nbsp;декабря. Скачать на&nbsp;iPhone и&nbsp;iPad можно будет бесплатно.</p>
+      <h2 class="afinal-title" id="final-h">Некоторые игры — на всю жизнь</h2>
+      <p class="afinal-tx">Начните свой путь в го. В App Store с 24 декабря, бесплатно на iPhone и iPad.</p>
       <div class="afinal-cta"><a class="store-btn" href="https://apps.apple.com/app/id6842459028"><span class="store-btn-s">Предзаказ в</span><span class="store-btn-l">App Store</span></a></div>
     </div>
   </section>
@@ -322,9 +266,9 @@
 <footer class="foot">
   <div class="wrap">
     <div class="foot-top">
-      <div class="foot-brand"><a class="logo" href="#top"><img src="../img/icon-96.png" alt="" width="28" height="28">Moyo</a><p>Запись и&nbsp;разбор партий в&nbsp;го с&nbsp;настоящей доски</p></div>
+      <div class="foot-brand"><a class="logo" href="#top"><img src="../img/icon-96.png" alt="" width="28" height="28">Moyo</a><p>Учитесь го, играйте на настоящей доске, учитесь на каждом ходе</p></div>
       <nav class="foot-cols" aria-label="Подвал">
-        <div><b>Приложение</b><a href="#how">Как это работает</a><a href="#pricing">Цены</a><a href="#faq">Вопросы</a></div><div><b>Помощь</b><a href="../support/">Поддержка</a></div><div><b>Документы</b><a href="../privacy/">Конфиденциальность</a></div>
+        <div><b>Продукт</b><a href="#learn">Учиться</a><a href="#record">Запись</a><a href="#review">Разбор</a><a href="#story">История</a><a href="#pricing">Цены</a></div><div><b>Помощь</b><a href="../support/">Поддержка</a></div><div><b>Документы</b><a href="../privacy/">Политика конфиденциальности</a></div>
       </nav>
     </div>
     <div class="foot-bottom"><div class="foot-meta"><span>© 2026 Moyo</span><a class="foot-lang" href="../" hreflang="en" lang="en">English</a></div><div class="tseg" role="group" aria-label="Тема"><button class="tseg-b" role="radio" data-theme-v="light" aria-label="Светлая"><i data-lucide="sun"></i></button><button class="tseg-b" role="radio" data-theme-v="dark" aria-label="Тёмная"><i data-lucide="moon"></i></button><button class="tseg-b" role="radio" data-theme-v="system" aria-label="Как в системе"><i data-lucide="monitor"></i></button></div></div>
