@@ -11,7 +11,7 @@ def load(name):
 def tseg(L): return (f'<div class="tseg" role="group" aria-label="{L["theme"]}">' + "".join(
     f'<button class="tseg-b" role="radio" data-theme-v="{v}" aria-label="{L[v]}"><i data-lucide="{i}"></i></button>' for v, i in (("light","sun"),("dark","moon"),("system","monitor"))) + '</div>')
 def page(L):
-    b = L["base"]; url = URL + next(d for _, h, d, _ in LANGS if h == L["lang"])
+    b = L["base"]; fs = "" if L["lang"] == "en" else "-" + L["lang"].lower(); url = URL + next(d for _, h, d, _ in LANGS if h == L["lang"])
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Organization", "@id": URL + "#org", "name": "UPDT d. o. o.", "url": "https://updt.cc/", "email": "moyo@updt.cc", "logo": URL + "img/icon-240.png"},
         {"@type": "WebSite", "@id": URL + "#site", "url": URL, "name": "Moyo", "inLanguage": [h for _, h, _, _ in LANGS], "publisher": {"@id": URL + "#org"}},
@@ -24,8 +24,8 @@ def page(L):
                     {"@type": "Offer", "name": "Moyo Pro", "price": L.get("price_pro", "0.99"), "priceCurrency": L.get("price_currency", "USD"), "description": L["offer_pro"], "priceValidUntil": "2027-01-07"}],
          "publisher": {"@id": URL + "#org"}},
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in L["faq"]]},
-        {"@type": "VideoObject", "name": L["video_name"], "description": L["video_desc"], "thumbnailUrl": URL + "media/moyo-promo.webp",
-         "contentUrl": URL + "media/moyo-promo.mp4", "uploadDate": "2026-12-12", "duration": "PT41S", "publisher": {"@id": URL + "#org"}}]}
+        {"@type": "VideoObject", "name": L["video_name"], "description": L["video_desc"], "thumbnailUrl": URL + f"media/moyo-promo{fs}.webp",
+         "contentUrl": URL + f"media/moyo-promo{fs}.mp4", "uploadDate": "2026-12-12", "duration": "PT41S", "publisher": {"@id": URL + "#org"}}]}
     css = "".join(f'<link rel="stylesheet" href="{b}{c}">\n' for c in ["tokens/colors.css","tokens/accents.css","tokens/palettes.css","tokens/motion.css","tokens/type.css","tokens/space.css","tokens/scrollbar.css","tokens/icons.css","tokens/components.css","tokens/layers.css","tokens/data.css","tokens/nav.css","tokens/soft.css","moyo.css","site.css","apple.css"])
     js = "".join(f'<script src="{b}{s}" defer></script>\n' for s in ["js/scroll-lock.js","js/layers.js","js/data.js","js/nav.js","js/scrollbar.js","site.js","apple.js"])
     nav = "".join(f'<a class="nav-link" href="{h}">{e(t)}</a>' for h, t in L["nav"])
@@ -175,6 +175,13 @@ def page(L):
     </div>
   </section>
 
+  <section class="awhy aeff" id="battery" aria-labelledby="eff-h">
+    <div class="wrap">
+      <div class="a-head"><p class="a-kicker">{e(L["eff_kicker"])}</p><h2 class="a-title" id="eff-h">{e(L["eff_title"])}</h2><p class="a-lead">{e(L["eff_lead"])}</p></div>
+      <ul class="why">{why(L["eff"])}</ul>
+    </div>
+  </section>
+
   <section class="chapters" id="review">
     <div class="wrap ch-grid">
       <div class="ch-list">{chs}
@@ -189,8 +196,8 @@ def page(L):
   <section class="afilm" id="film">
     <div class="wrap">
       <div class="a-head"><p class="a-kicker">{e(L["film_kicker"])}</p><h2 class="a-title">{e(L["film_title"])}</h2></div>
-      <div class="film"><video src="{b}media/moyo-promo.mp4" poster="{b}media/moyo-promo.webp" controls playsinline preload="none" aria-label="{e(L["film_alt"])}"></video></div>
-      <p class="film-links">{e(L["film_vertical"])} <a href="{b}media/moyo-promo-vertical.mp4">{e(L["film_watch"])}</a></p>
+      <div class="film"><video src="{b}media/moyo-promo{fs}.mp4" poster="{b}media/moyo-promo{fs}.webp" controls playsinline preload="none" aria-label="{e(L["film_alt"])}"></video></div>
+      <p class="film-links">{e(L["film_vertical"])} <a href="{b}media/moyo-promo-vertical{fs}.mp4">{e(L["film_watch"])}</a></p>
     </div>
   </section>
 
