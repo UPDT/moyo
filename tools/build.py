@@ -15,7 +15,7 @@ def page(L):
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Organization", "@id": URL + "#org", "name": "UPDT d. o. o.", "url": "https://updt.cc/", "email": "moyo@updt.cc", "logo": URL + "img/icon-240.png"},
         {"@type": "WebSite", "@id": URL + "#site", "url": URL, "name": "Moyo", "inLanguage": [h for _, h, _, _ in LANGS], "publisher": {"@id": URL + "#org"}},
-        {"@type": "MobileApplication", "@id": URL + "#app", "name": "Moyo", "alternateName": ["Moyo Go", "Moyo – Go Game: Learn & Record"], "url": url,
+        {"@type": "MobileApplication", "@id": URL + "#app", "name": "Moyo", "alternateName": ["Moyo Go", "Moyo – Go Game (Baduk/Weiqi)"], "url": url,
          "description": L["app_desc"], "inLanguage": L["lang"], "operatingSystem": "iOS 17 or later, iPadOS, watchOS", "applicationCategory": "GameApplication",
          "applicationSubCategory": "Board game", "genre": ["Board", "Strategy", "Education"], "image": URL + "img/icon-240.png",
          "screenshot": [URL + "media/s-report.webp", URL + "media/s-library.webp", URL + "media/s-learn.webp", URL + "media/book.webp"],
@@ -226,6 +226,13 @@ def page(L):
           <div class="iphone bc-phone"><img src="{b}media/s-learn.webp" alt="{e(bo["learn"][2])}" width="600" height="1304" loading="lazy"></div>
         </article>
       </div>
+    </div>
+  </section>
+
+  <section class="awhy" id="care" aria-labelledby="care-h">
+    <div class="wrap">
+      <div class="a-head"><p class="a-kicker">{e(L["care_kicker"])}</p><h2 class="a-title" id="care-h">{e(L["care_title"])}</h2></div>
+      <ul class="why">{why(L["care"])}</ul>
     </div>
   </section>
 

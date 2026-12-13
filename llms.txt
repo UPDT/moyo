@@ -1,14 +1,16 @@
 # Moyo
 
-> Moyo is a Go (baduk, weiqi, igo) app for iPhone, iPad and Apple Watch by UPDT d. o. o. Set an iPhone beside a real Go board and Moyo records every move with on-device computer vision; KataGo AI then reviews the game on the device and shows the mistakes. It teaches Go to beginners, turns the player's mistakes into problems and imports problems from digital PDF Go books. No account, no tracking, works offline.
+> Moyo – Go Game (Baduk/Weiqi) is a Go (baduk, weiqi, igo) app for iPhone, iPad, iPhone Duo and Apple Watch by UPDT d. o. o. Put down the games that play you; pick up the one that makes you think. Set an iPhone beside a real Go board and Moyo records every move with on-device computer vision; KataGo AI then reviews the game on the device and shows the mistakes. It teaches Go to beginners, turns the player's mistakes into problems and imports problems from digital PDF Go books. No ads, no account, no tracking, works offline.
 
 ## What it does
-- Records over-the-board Go games from the iPhone camera (9×9, 13×13, 19×19), or from a video or a photo of a position.
+- Records over-the-board Go games from the iPhone camera (9×9, 13×13, 19×19), or from a video, a video link or a photo of a position.
 - Reviews games with KataGo, one of the strongest Go programs, running on the device: points lost per move, the biggest mistakes, estimated strength.
 - Explains mistakes in plain words with Apple's on-device model where Apple Intelligence is available.
 - Play an AI trained on human games that plays like a person of your level (20 kyu to 9 dan), or a friend face to face on one iPhone or iPad.
 - 25 interactive lessons for beginners. Problems made from the player's own mistakes; problems imported from digital PDF Go books (scanned books are not supported) and from SGF collections, with KataGo help.
 - Needs only a small tripod beside the board, not a stand above it; recording continues if the board is shifted or a hand crosses it.
+- Import SGF collections or problem sets from a link and create your own problems.
+- Made with care: iPhone Duo (folded and open), widgets, Siri shortcuts, a Control to open the camera, Live Activities and the Dynamic Island, VoiceOver board navigation and Dynamic Type.
 - SGF import and export; iCloud sync between iPhone and iPad; Apple Watch companion; Live Activity while recording.
 - Battery: the screen dims or goes black while recording, and the networks run on Apple's Neural Engine; a tournament mode removes the AI for events that forbid it.
 - Languages: the app is in 50 languages; this site is in English, Russian, Japanese, Korean and Traditional Chinese.
