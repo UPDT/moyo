@@ -87,6 +87,7 @@ def page(L):
 <link rel="preload" href="{b}fonts/GeneralSans-400.woff2" as="font" type="font/woff2" crossorigin>
 {css}<link rel="preload" as="image" href="{b}media/board.jpg">
 <script src="{b}js/lang.js"></script>
+<script src="{b}js/stats.js" defer></script>
 <script src="{b}js/theme.js"></script>
 <script>document.documentElement.classList.add('js')</script>
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
