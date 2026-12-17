@@ -12,7 +12,7 @@ def load(name):
 def tseg(L): return (f'<div class="tseg" role="group" aria-label="{L["theme"]}">' + "".join(
     f'<button class="tseg-b" role="radio" data-theme-v="{v}" aria-label="{L[v]}"><i data-lucide="{i}"></i></button>' for v, i in (("light","sun"),("dark","moon"),("system","monitor"))) + '</div>')
 def page(L):
-    b = L["base"]; fs = "" if L["lang"] == "en" else "-" + L.get("media", L["lang"].lower()); url = URL + next(d for _, h, d, _ in LANGS if h == L["lang"])
+    b = L["base"]; fs = "" if L["lang"] == "en" else "-" + L.get("media", L["lang"].lower()); live = "live" + ("" if L["lang"] == "en" else "-" + L["lang"].lower()); url = URL + next(d for _, h, d, _ in LANGS if h == L["lang"])
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Organization", "@id": URL + "#org", "name": "UPDT d. o. o.", "url": "https://updt.cc/", "email": "moyo@updt.cc", "logo": URL + "img/icon-240.png"},
         {"@type": "WebSite", "@id": URL + "#site", "url": URL, "name": "Moyo", "inLanguage": [h for _, h, _, _ in LANGS], "publisher": {"@id": URL + "#org"}},
@@ -26,7 +26,9 @@ def page(L):
          "publisher": {"@id": URL + "#org"}},
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in L["faq"]]},
         {"@type": "VideoObject", "name": L["video_name"], "description": L["video_desc"], "thumbnailUrl": URL + f"media/moyo-promo{fs}.webp",
-         "contentUrl": URL + f"media/moyo-promo{fs}.mp4", "uploadDate": "2026-12-12", "duration": "PT41S", "publisher": {"@id": URL + "#org"}}]}
+         "contentUrl": URL + f"media/moyo-promo{fs}.mp4", "uploadDate": "2026-12-12", "duration": "PT41S", "publisher": {"@id": URL + "#org"}},
+        {"@type": "VideoObject", "name": L["rec_title"], "description": L["rec_alt"], "thumbnailUrl": URL + f"media/{live}.webp",
+         "contentUrl": URL + f"media/{live}.mp4", "uploadDate": "2026-12-17", "duration": "PT34S", "publisher": {"@id": URL + "#org"}}]}
     css = "".join(f'<link rel="stylesheet" href="{b}{c}">\n' for c in ["tokens/colors.css","tokens/accents.css","tokens/palettes.css","tokens/motion.css","tokens/type.css","tokens/space.css","tokens/scrollbar.css","tokens/icons.css","tokens/components.css","tokens/layers.css","tokens/data.css","tokens/nav.css","tokens/soft.css","moyo.css","site.css","apple.css"])
     js = "".join(f'<script src="{b}{s}" defer></script>\n' for s in ["js/scroll-lock.js","js/layers.js","js/data.js","js/nav.js","js/scrollbar.js","site.js","apple.js"])
     nav = "".join(f'<a class="nav-link" href="{h}">{e(t)}</a>' for h, t in L["nav"])
@@ -164,12 +166,9 @@ def page(L):
   <section class="asetup" id="record">
     <div class="wrap">
       <div class="a-head"><p class="a-kicker">{e(L["rec_kicker"])}</p><h2 class="a-title">{e(L["rec_title"])}</h2><p class="a-lead">{e(L["rec_lead"])}</p></div>
-      <div class="setup">
+      <div class="setup setup-live">
         <figure class="setup-fig">
-          <div class="vf">
-            <img src="{b}media/view.jpg" alt="{e(L["rec_alt"])}" width="1280" height="720" loading="lazy">
-            <span class="vf-c vf-tl"></span><span class="vf-c vf-tr"></span><span class="vf-c vf-bl"></span><span class="vf-c vf-br"></span>
-          </div>
+          <div class="live"><video class="live-video" data-src="{b}media/{live}.mp4" poster="{b}media/{live}.webp" muted loop playsinline preload="none" width="720" height="1280" aria-label="{e(L["rec_alt"])}"></video></div>
           <figcaption class="setup-cap">{e(L["rec_cap"])}</figcaption>
         </figure>
         <ul class="setup-list">{rec}</ul>

@@ -6,7 +6,7 @@
 
   // видео первого экрана и мобильных глав: играют, пока видны
   const seen = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? play(e.target) : e.target.pause()), { threshold: .25 })
-  document.querySelectorAll('.stage-video, .ch-phone video').forEach(v => seen.observe(v))
+  document.querySelectorAll('.stage-video, .ch-phone video, .live-video').forEach(v => seen.observe(v))
 
   // телефон на первом экране показывает ту же партию, что доска: идёт за таймлапсом и подстраивается при расхождении
   const board = document.querySelector('.stage-video')
