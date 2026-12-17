@@ -27,5 +27,7 @@ No data collected. Recognition and AI run on the device; games sync only through
 - [日本語版](https://moyo.updt.cc/ja/)
 - [한국어](https://moyo.updt.cc/ko/)
 - [繁體中文版](https://moyo.updt.cc/zh-hant/)
+- [简体中文版](https://moyo.updt.cc/zh-hans/)
+- [Slovenščina](https://moyo.updt.cc/sl/)
 - [Support](https://moyo.updt.cc/support/): moyo@updt.cc
 - [Privacy policy](https://moyo.updt.cc/privacy/)

@@ -6,13 +6,13 @@ SITE = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().pare
 e = html.escape
 LANGS = [("en", "en", "", "English"), ("ru", "ru", "ru/", "Русский"), ("ja", "ja", "ja/", "日本語"),
          ("ko", "ko", "ko/", "한국어"), ("zh-hant", "zh-Hant", "zh-hant/", "繁體中文"),
-         ("zh-hans", "zh-Hans", "zh-hans/", "简体中文")]  # text file, hreflang, folder, name
+         ("zh-hans", "zh-Hans", "zh-hans/", "简体中文"), ("sl", "sl", "sl/", "Slovenščina")]  # text file, hreflang, folder, name
 def load(name):
     spec = importlib.util.spec_from_file_location(name, Path(__file__).with_name(name + ".py")); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m.L
 def tseg(L): return (f'<div class="tseg" role="group" aria-label="{L["theme"]}">' + "".join(
     f'<button class="tseg-b" role="radio" data-theme-v="{v}" aria-label="{L[v]}"><i data-lucide="{i}"></i></button>' for v, i in (("light","sun"),("dark","moon"),("system","monitor"))) + '</div>')
 def page(L):
-    b = L["base"]; fs = "" if L["lang"] == "en" else "-" + L.get("media", L["lang"].lower()); live = "live" + ("" if L["lang"] == "en" else "-" + L["lang"].lower()); url = URL + next(d for _, h, d, _ in LANGS if h == L["lang"])
+    b = L["base"]; m = L.get("media", L["lang"].lower()); fs = "" if L["lang"] == "en" or not m else "-" + m; live = "live" + ("" if L["lang"] == "en" else "-" + L["lang"].lower()); url = URL + next(d for _, h, d, _ in LANGS if h == L["lang"])
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Organization", "@id": URL + "#org", "name": "UPDT d. o. o.", "url": "https://updt.cc/", "email": "moyo@updt.cc", "logo": URL + "img/icon-240.png"},
         {"@type": "WebSite", "@id": URL + "#site", "url": URL, "name": "Moyo", "inLanguage": [h for _, h, _, _ in LANGS], "publisher": {"@id": URL + "#org"}},

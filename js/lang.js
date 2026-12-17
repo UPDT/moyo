@@ -8,7 +8,7 @@
     });
     var path = location.pathname;
     if ((path !== "/" && path !== "/index.html") || localStorage.getItem(key)) return;
-    var pages = { ru: "/ru/", ja: "/ja/", ko: "/ko/" };
+    var pages = { ru: "/ru/", ja: "/ja/", ko: "/ko/", sl: "/sl/" };
     var langs = navigator.languages || [navigator.language];
     for (var i = 0; i < langs.length; i++) {
       var l = (langs[i] || "").toLowerCase(), base = l.split("-")[0];
