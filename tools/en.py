@@ -8,7 +8,7 @@ keywords="two player board game, board game for two on iPad, strategy game offli
 nav=[("#learn","Learn"),("#record","Record"),("#review","Review"),("#care","Details"),("#pricing","Pricing")],
 cta="Download", theme="Theme", menu="Menu", light="Light", dark="Dark", system="System",
 hero_title="Pick up the game that makes you think",
-hero_lead="At a real board, your phone records the moves from the side while you look at each other, not at a screen. After the game, the AI shows right on your phone where the game turned and makes your mistakes into problems.",
+hero_lead="Moyo records your game from beside a real board while you look at each other, not at a screen. After the game, it shows where the game turned and makes your mistakes into problems.",
 hero_watch="Watch the film",
 new11=("New in 1.1","Joseki trainer and My mistakes"),
 hero_alt="Time-lapse of a real Go game on a wooden board",
