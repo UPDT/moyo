@@ -2,7 +2,7 @@
 L = dict(
 lang="zh-Hans", base="../", media="zh-hant",
 title="Moyo：围棋棋谱识别 App，用相机、视频、照片自动记谱",
-desc="Moyo 能从相机、视频或照片识别真正棋盘上的每一手。有些游戏只会消磨时间，围棋却能让时间变得充实。从第一颗棋子学围棋，在一台 iPhone 或 iPad 上面对面对弈，或在真正的棋盘上下棋，由 Moyo 记谱。用 KataGo 离线复盘，把失误变成题目。无广告、免账号。",
+desc="Moyo 从相机、视频或照片记录真正棋盘上的每一手。学围棋，用 KataGo 离线复盘，把失误变成题目。无广告、免账号。",
 og_title="Moyo：下一盘真正要动脑的围棋",
 keywords="围棋, 围棋 App, 围棋 棋谱, 棋谱 记录, 自动记谱, 记谱 App, 棋盘 拍摄, 围棋 规则, 学围棋, 围棋 入门, 围棋 初学, 死活题, 围棋 题目, 围棋 AI, KataGo, 围棋 复盘, 双人 桌游, iPad 对弈, SGF, 围棋, weiqi, Go, 围棋 iPhone, 围棋 离线, 无广告 游戏, KataGo iPhone, 围棋 Apple Watch, 棋谱 识别, 围棋 识别, 棋盘 识别, 视频 转棋谱, 照片 棋谱, 围棋 影像识别, 围棋 识别",
 nav=[("#learn","入门"),("#record","记录"),("#review","复盘"),("#care","细节"),("#pricing","价格")],

@@ -2,7 +2,7 @@
 L = dict(
 lang="sl", base="../", media="", other_lang="en", other_href="../", other_name="English",
 title="Moyo: aplikacija za go s prepoznavanjem plošče. Učite se, igrajte, snemajte",
-desc="Moyo prepozna vsako potezo partije goja na pravi plošči, s kamere, iz videa ali s fotografije. Nekatere igre vam pojedo čas, go pa ga napolni. Naučite se goja od prvega kamna, igrajte iz oči v oči na enem iPhonu ali iPadu ali na pravi plošči, ki jo Moyo posname, analizirajte partije z UI KataGo brez povezave in iz napak naredite naloge. Brez oglasov in računa.",
+desc="Moyo zapiše vsako potezo partije goja na pravi plošči, s kamere, iz videa ali s fotografije. Naučite se goja, analizirajte partije s KataGo brez povezave in iz napak naredite naloge. Brez oglasov in računa.",
 og_title="Moyo: go, igra, ki vam čas napolni, namesto da bi ga pojedla",
 keywords="go, igra go, baduk, weiqi, igo, namizna igra za dva, strateška igra, učenje goja, aplikacija za go, snemanje partije goja, zapis partije, kifu, goban, SGF, KataGo, tsumego, naloge za go, go iPhone, go brez povezave, igra brez oglasov, prepoznavanje plošče, prepoznavanje partije iz videa, Go Slovenija",
 nav=[("#learn","Učenje"),("#record","Snemanje"),("#review","Analiza"),("#care","Podrobnosti"),("#pricing","Cene")],

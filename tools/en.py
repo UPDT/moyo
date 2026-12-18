@@ -2,7 +2,7 @@
 L = dict(
 lang="en", base="", other_lang="ru", other_href="ru/", other_name="Русский",
 title="Moyo: Go Game App with Board Recognition. Learn, Play, Record",
-desc="Moyo recognises every move of a Go game on a real board, from the camera, a video or a photo. Some games eat up your time; Go fills it. Learn Go from your first stone, play face to face on one iPhone or iPad or on a real board that Moyo records, review with KataGo AI offline and turn your mistakes into problems. No ads, no account.",
+desc="Moyo records every move of a Go game on a real board from the camera, a video or a photo. Learn Go, review your games with KataGo offline and turn mistakes into problems. No ads, no account.",
 og_title="Moyo: Go, the game that fills your time instead of eating it",
 keywords="two player board game, board game for two on iPad, strategy game offline, Go, baduk, weiqi, igo, 囲碁, 바둑, 围棋, learn Go, Go app, record Go game, Go game recorder, kifu app, Go board camera, over the board Go, SGF, KataGo, tsumego, Go problems, Go books PDF, Go game iPhone, baduk app, weiqi app, offline board game, board game without ads, KataGo iPhone, Apple Watch Go, Go game recognition, Go board recognition, recognize Go game from video, Go position from photo, baduk recognition",
 nav=[("#learn","Learn"),("#record","Record"),("#review","Review"),("#care","Details"),("#pricing","Pricing")],
