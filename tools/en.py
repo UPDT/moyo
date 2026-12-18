@@ -8,7 +8,7 @@ keywords="two player board game, board game for two on iPad, strategy game offli
 nav=[("#learn","Learn"),("#record","Record"),("#review","Review"),("#care","Details"),("#pricing","Pricing")],
 cta="Download", theme="Theme", menu="Menu", light="Light", dark="Dark", system="System",
 hero_title="Pick up the game that makes you think",
-hero_lead="There are games that eat up your time. And there's Go, a game that fills it. For 2,500 years it has brought people together around a board: rules in minutes, depth for a lifetime. Moyo teaches your first moves while its AI plays you as an equal. At a real board, your phone rests quietly beside it and records the moves while you look at each other, not at a screen. After the game, the AI shows you, right on your phone and even offline, where the game swung, and turns your mistakes into problems.",
+hero_lead="Some games eat your time. Go fills it: rules in minutes, depth for a lifetime. Moyo teaches your first moves, and its AI plays you as an equal. At a real board, your phone records the moves from the side while you look at each other, not at a screen. After the game, the AI shows right on your phone where the game turned and makes your mistakes into problems.",
 hero_watch="Watch the film",
 new11=("New in 1.1","Joseki trainer and My mistakes"),
 hero_alt="Time-lapse of a real Go game on a wooden board",
