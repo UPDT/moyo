@@ -114,6 +114,7 @@ def page(L):
 <main id="top">
   <section class="ahero">
     <div class="wrap">
+      <a class="ahero-new" href="#review"><b>{e(L["new11"][0])}</b><span>{e(L["new11"][1])}</span><i data-lucide="chevron-right"></i></a>
       <h1 class="ahero-title">{e(L["hero_title"])}</h1>
       <p class="ahero-lead">{e(L["hero_lead"])}</p>
       <div class="ahero-cta">

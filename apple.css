@@ -17,6 +17,11 @@ body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--
 /* Первый экран */
 /* Заголовок на компьютере одной строкой, описание одной строкой, максимум двумя на телефоне: так внимание остаётся на заголовке */
 main > section.ahero { padding: calc(var(--sp-16) + var(--sp-6)) 0 var(--sp-12); text-align: center; overflow: clip }
+.ahero-new { display: inline-flex; align-items: center; gap: var(--sp-2, 8px); max-width: 100%; margin: 0 auto var(--sp-6); padding: 4px 10px 4px 4px; border-radius: 999px; background: var(--surface-strong); color: var(--text); font-size: 15px; line-height: 22px; text-decoration: none }
+.ahero-new b { flex: none; padding: 1px 10px; border-radius: 999px; background: var(--accent); color: var(--accent-fg); font-weight: 600 }
+.ahero-new span { text-align: left }
+.ahero-new svg { flex: none; width: 16px; height: 16px; color: var(--text-muted) }
+@media (hover: hover) and (pointer: fine) { .ahero-new:hover { background: var(--surface-active) } }
 .ahero-title { margin: 0 auto; font-size: 52px; line-height: 58px; letter-spacing: -.03em; font-weight: 500; text-wrap: balance }
 .ahero-lead { max-width: 760px; margin: var(--sp-6) auto 0; font-size: 22px; line-height: 32px; color: var(--text-muted); text-wrap: balance }
 .ahero-cta { display: flex; justify-content: center; align-items: center; gap: var(--sp-8); margin-top: var(--sp-8) }
@@ -69,6 +74,8 @@ main > section.aprice { padding: var(--sp-24) 0; text-align: center; box-shadow:
 }
 @media (max-width: 760px) {
   .ahero-title { font-size: 30px; line-height: 36px }
+  .ahero-new { font-size: 13px; line-height: 18px; gap: 6px; padding-right: 8px }
+  .ahero-new b { padding: 1px 8px }
   .ahero-lead { font-size: 18px; line-height: 27px }
   .ahero-cta { flex-direction: column; gap: var(--sp-4) }
   .ahero-stage { margin-top: var(--sp-12); padding-bottom: 80px }
